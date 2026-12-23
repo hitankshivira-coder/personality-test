@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-Dimension Personality Test</title>
+  <style>
+    /* Reset & Base Design Tokens */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      /* Likert Scale Palette: Disagree Purple (left) -> Neutral Grey -> Agree Green (right) */
+      --agree: #33a474;
+      --agree-soft: #e6f6ef;
+      --neutral: #94a3b8;
+      --neutral-soft: #f1f5f9;
+      --disagree: #88619a;
+      --disagree-soft: #f3edf6;
+
+      /* Role Palettes */
+      --role-nt: #88619a; /* Analysts */
+      --role-nf: #33a474; /* Diplomats */
+      --role-sj: #4298b4; /* Sentinels */
+      --role-sp: #e4ae3a; /* Explorers */
+
+      /* Primary UI Accent */
+      --accent: #334155;
+      --accent-hover: #1e293b;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      padding: 14px 0;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--role-nt);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: #1e293b;
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+
+    .btn-primary:hover {
+      background: #0f172a;
+    }
+
+    .btn-results {
+      background: var(--agree);
+      color: #ffffff;
+      border-color: var(--agree);
+    }
+
+    .btn-results:hover {
+      background: #2b8c63;
+    }
+
+    .btn-soft {
+      background: var(--disagree-soft);
+      color: #6b477a;
+      border-color: #d8c7e0;
+    }
+
+    .btn-soft:hover {
+      background: #e9dcee;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-top: 12px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    #progressText {
+      color: var(--text-main);
+    }
+
+    #unansweredText {
+      color: var(--text-light);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--disagree), var(--role-sj), var(--agree));
+      transition: width 0.25s ease;
+    }
+
+    /* Main Layout */
+    main {
+      padding: 24px 0 60px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Step Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: #1e293b;
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+
+    .tab-btn.complete:not(.active) {
+      background: var(--agree-soft);
+      color: #1f6b4b;
+      border-color: #b7e4cf;
+    }
+
+    .tab-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    /* Section Banner */
+    .section-banner {
+      background: #1e293b;
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-banner h2 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .section-banner p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .section-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .question-card.answered {
+      border-color: #b7e4cf;
+    }
+
+    .question-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .question-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .q-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--role-sj);
+      background: #eaf5f9;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .q-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-light);
+      background: var(--bg-subtle);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 7-Point Likert Scale (Disagree Purple Left -> Neutral Grey -> Agree Green Right) */
+    .likert-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pole-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      user-select: none;
+    }
+
+    .pole-agree {
+      color: var(--agree);
+    }
+
+    .pole-disagree {
+      color: var(--disagree);
+    }
+
+    .bubbles-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .bubble-btn {
+      border-radius: 50%;
+      background: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: transparent;
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .bubble-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .bubble-btn:focus-visible {
+      outline: 3px solid rgba(51, 65, 85, 0.3);
+      outline-offset: 2px;
+    }
+
+    /* Sizes: large at extremes, smallest at neutral */
+    .b-lg { width: 42px; height: 42px; }
+    .b-md { width: 35px; height: 35px; }
+    .b-sm { width: 29px; height: 29px; }
+    .b-xs { width: 24px; height: 24px; }
+
+    /* Agree (Green) */
+    .bubble-agree {
+      border: 2.5px solid var(--agree);
+    }
+    .bubble-agree:hover {
+      background: var(--agree-soft);
+    }
+    .bubble-agree.selected {
+      background: var(--agree);
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(51, 164, 116, 0.22);
+    }
+
+    /* Neutral (Grey) */
+    .bubble-neutral {
+      border: 2.5px solid var(--neutral);
+    }
+    .bubble-neutral:hover {
+      background: var(--neutral-soft);
+    }
+    .bubble-neutral.selected {
+      background: #64748b;
+      border-color: #64748b;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.22);
+    }
+
+    /* Disagree (Purple) */
+    .bubble-disagree {
+      border: 2.5px solid var(--disagree);
+    }
+    .bubble-disagree:hover {
+      background: var(--disagree-soft);
+    }
+    .bubble-disagree.selected {
+      background: var(--disagree);
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(136, 97, 154, 0.22);
+    }
+
+    /* Pagination Footer */
+    .pager-card {
+      margin-top: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pager-left, .pager-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pager-hint {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* Report View */
+    .report-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .report-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+
+    .report-hero {
+      padding: 28px 26px;
+      color: #ffffff;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .role-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .type-code {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .type-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 6px;
+      opacity: 0.96;
+    }
+
+    .type-tagline {
+      font-size: 15px;
+      margin-top: 8px;
+      max-width: 540px;
+      opacity: 0.92;
+    }
+
+    .stack-box {
+      background: rgba(15, 23, 42, 0.22);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 12px;
+      min-width: 240px;
+    }
+
+    .stack-box-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+
+    .stack-row {
+      margin-bottom: 3px;
+    }
+
+    .report-body {
+      padding: 24px 26px;
+    }
+
+    .report-section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .report-section-sub {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 16px;
+    }
+
+    .identity-callout {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .identity-callout h3 {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .identity-callout p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Dual-Pole Trait Bars */
+    .trait-bar-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .trait-bar-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .trait-bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .trait-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-right: 8px;
+    }
+
+    .trait-winner-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      color: #ffffff;
+    }
+
+    .flex-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .clear-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .trait-poles-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+
+    .pole-active {
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .dual-bar-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .dual-bar-left, .dual-bar-right {
+      height: 100%;
+      transition: width 0.4s ease;
+    }
+
+    /* Two-column Grid for Insights */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .insight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .insight-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .insight-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .list-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .list-dot-warn {
+      background: #f59e0b;
+    }
+
+    .prose-block {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 18px 0;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .likert-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .pole-disagree {
+        align-self: flex-start;
+      }
+
+      .pole-agree {
+        align-self: flex-end;
+      }
+
+      .bubbles-group {
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      .b-lg { width: 38px; height: 38px; }
+      .b-md { width: 32px; height: 32px; }
+      .b-sm { width: 27px; height: 27px; }
+      .b-xs { width: 22px; height: 22px; }
+
+      .type-code {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Done</div>
+
+  <!-- Sticky Header -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-eyebrow">NERIS Type Explorer + MBTI</span>
+          <h1 class="brand-title">5-Dimension Personality Test</h1>
+        </div>
+
+        <div class="header-controls">
+          <button type="button" id="fillSampleBtn" class="btn btn-soft">Fill Sample Answers</button>
+          <button type="button" id="toggleViewBtn" class="btn">Show All 40 Questions</button>
+          <button type="button" id="restartHeaderBtn" class="btn">Restart</button>
+          <button type="button" id="seeResultsHeaderBtn" class="btn btn-results">See Results</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">0 / 40 Answered</span>
+          <span id="unansweredText">40 remaining</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- TEST VIEW -->
+    <section id="testView" aria-label="Personality Test Questions">
+      <div id="tabsBar" class="tabs-bar" role="tablist" aria-label="Test Dimensions"></div>
+      <div id="questionsContainer"></div>
+
+      <div class="pager-card">
+        <div class="pager-left">
+          <button type="button" id="prevPageBtn" class="btn">&larr; Previous</button>
+          <button type="button" id="nextPageBtn" class="btn">Next &rarr;</button>
+        </div>
+        <div class="pager-right">
+          <span id="pagerHint" class="pager-hint">Unanswered items default to Neutral (4)</span>
+          <button type="button" id="seeResultsFooterBtn" class="btn btn-results">See Results &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORT VIEW -->
+    <section id="reportView" class="hidden" aria-label="Personality Profile Report">
+      <div class="report-toolbar">
+        <div class="pager-left">
+          <button type="button" id="editAnswersBtn" class="btn">&larr; Edit Answers</button>
+          <button type="button" id="retakeReportBtn" class="btn">Retake Test</button>
+        </div>
+        <div class="pager-right">
+          <button type="button" id="copySummaryBtn" class="btn">Copy Summary</button>
+          <button type="button" id="downloadReportBtn" class="btn btn-primary">Download Report (.html)</button>
+        </div>
+      </div>
+
+      <div id="reportContent"></div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. Five Dimensions Configuration */
+      const DIMENSIONS = [
+        {
+          key: 'energy',
+          pageTitle: '1. Energy',
+          subtitle: 'How you recharge, socialize, and respond to lively everyday moments.',
+          leftCode: 'E',
+          leftLabel: 'Extraverted',
+          rightCode: 'I',
+          rightLabel: 'Introverted',
+        },
+        {
+          key: 'mind',
+          pageTitle: '2. Mind',
+          subtitle: 'How you notice details, follow curiosity, and interpret ideas.',
+          leftCode: 'N',
+          leftLabel: 'Intuitive',
+          rightCode: 'S',
+          rightLabel: 'Observant',
+        },
+        {
+          key: 'nature',
+          pageTitle: '3. Nature',
+          subtitle: 'How you weigh fairness, logic, empathy, and tense rooms.',
+          leftCode: 'T',
+          leftLabel: 'Thinking',
+          rightCode: 'F',
+          rightLabel: 'Feeling',
+        },
+        {
+          key: 'tactics',
+          pageTitle: '4. Tactics',
+          subtitle: 'How you approach trips, plans, unexpected detours, and daily habits.',
+          leftCode: 'J',
+          leftLabel: 'Judging',
+          rightCode: 'P',
+          rightLabel: 'Prospecting',
+        },
+        {
+          key: 'identity',
+          pageTitle: '5. Identity',
+          subtitle: 'How you handle peer comparisons, regret, setbacks, and self-assurance.',
+          leftCode: '-A',
+          leftLabel: 'Assertive',
+          rightCode: '-T',
+          rightLabel: 'Turbulent',
+        },
+      ];
+
+      /* 2. Exactly 40 Vivid, Non-Repetitive Everyday-Situation Questions (8 per dimension)
+         Likert values: 7 = Strongly Agree (left green) ... 4 = Neutral ... 1 = Strongly Disagree (right purple)
+         direction:  1 => Agree leans toward left pole (E, N, T, J, -A)
+         direction: -1 => Agree leans toward right pole (I, S, F, P, -T)
+      */
+      const QUESTIONS = [
+        // Energy (E vs I)
+        { id: 1, dim: 'energy', direction: 1, text: 'At a bustling weekend cafe, you naturally strike up a light chat with a stranger while waiting for your order.' },
+        { id: 2, dim: 'energy', direction: -1, text: 'After a lively group dinner, you look forward to a quiet hour alone before going to sleep.' },
+        { id: 3, dim: 'energy', direction: 1, text: 'When mulling over a big personal choice, calling a friend to talk it out aloud helps you think clearly.' },
+        { id: 4, dim: 'energy', direction: -1, text: 'In an active group chat, you usually read along quietly and reply only when you have something specific to add.' },
+        { id: 5, dim: 'energy', direction: 1, text: 'Spending a sluggish afternoon around upbeat, talkative people quickly recharges your mood.' },
+        { id: 6, dim: 'energy', direction: -1, text: 'When texting back takes real mental effort, you often leave messages unread until you have quiet headspace.' },
+        { id: 7, dim: 'energy', direction: 1, text: 'Hosting a casual hangout at your place feels exciting rather than exhausting.' },
+        { id: 8, dim: 'energy', direction: -1, text: 'An entire Sunday with zero social plans sounds like the best kind of reset, not a wasted weekend.' },
+
+        // Mind (N vs S)
+        { id: 9, dim: 'mind', direction: 1, text: 'During a quiet walk or commute, your mind drifts easily into "what if" scenarios and big future ideas.' },
+        { id: 10, dim: 'mind', direction: -1, text: 'When stepping into a new restaurant or friend’s apartment, you quickly notice small details like lighting, layout, or decor.' },
+        { id: 11, dim: 'mind', direction: 1, text: 'When picking up a new hobby, you love understanding the overarching concept before memorizing the basic rules.' },
+        { id: 12, dim: 'mind', direction: -1, text: 'When assembling furniture or cooking a new recipe, you prefer following concrete, step-by-step instructions.' },
+        { id: 13, dim: 'mind', direction: 1, text: 'You often connect a random movie scene or song lyric to a broader pattern in everyday life.' },
+        { id: 14, dim: 'mind', direction: -1, text: 'You trust real-world experience and things you can verify firsthand far more than abstract theories.' },
+        { id: 15, dim: 'mind', direction: 1, text: 'Late-night conversations about hypothetical twists or future trends keep you hooked longer than everyday catch-up.' },
+        { id: 16, dim: 'mind', direction: -1, text: 'You naturally remember practical specifics like exact directions, prices, or what someone wore last time you met.' },
+
+        // Nature (T vs F)
+        { id: 17, dim: 'nature', direction: 1, text: 'When a friend brings you a messy dilemma, your first instinct is to map out the pros, cons, and logical next move.' },
+        { id: 18, dim: 'nature', direction: -1, text: 'You can walk into a tense room and immediately pick up on who feels awkward or quietly upset.' },
+        { id: 19, dim: 'nature', direction: 1, text: 'Applying the same fair rule to everyone matters more to you than bending it out of sympathy.' },
+        { id: 20, dim: 'nature', direction: -1, text: 'A moving film ending or a friend’s tough week genuinely tugs at your emotions right away.' },
+        { id: 21, dim: 'nature', direction: 1, text: 'During a disagreement, getting the facts and reasoning right matters more than softening how it sounds.' },
+        { id: 22, dim: 'nature', direction: -1, text: 'Before choosing a side in a group debate, you weigh how the outcome will affect everyone’s feelings.' },
+        { id: 23, dim: 'nature', direction: 1, text: 'You prefer blunt, honest feedback from people you trust even if the delivery feels a little sharp.' },
+        { id: 24, dim: 'nature', direction: -1, text: 'You naturally go out of your way at gatherings to make sure nobody feels left out of the conversation.' },
+
+        // Tactics (J vs P)
+        { id: 25, dim: 'tactics', direction: 1, text: 'Packing your bags well ahead of a trip helps you feel relaxed before heading out the door.' },
+        { id: 26, dim: 'tactics', direction: -1, text: 'Spotting an unexpected street detour or hidden cafe mid-walk easily tempts you to abandon your route.' },
+        { id: 27, dim: 'tactics', direction: 1, text: 'Setting a clear time to knock out weekend errands feels much better than leaving them loosely open.' },
+        { id: 28, dim: 'tactics', direction: -1, text: 'A tightly scheduled vacation itinerary starts to feel stifling rather than exciting.' },
+        { id: 29, dim: 'tactics', direction: 1, text: 'Leaving an open decision hanging in the back of your mind bothers you until you settle it.' },
+        { id: 30, dim: 'tactics', direction: -1, text: 'When rain cancels outdoor weekend plans, you actually enjoy improvising something brand new on the fly.' },
+        { id: 31, dim: 'tactics', direction: 1, text: 'You prefer locking in group dinner spots and times early rather than playing it by ear.' },
+        { id: 32, dim: 'tactics', direction: -1, text: 'You often get your best bursts of energy when tackling a personal project spontaneously instead of scheduling it.' },
+
+        // Identity (-A vs -T)
+        { id: 33, dim: 'identity', direction: 1, text: 'When travel plans fall apart unexpectedly, you stay calm and trust you will sort it out smoothly.' },
+        { id: 34, dim: 'identity', direction: -1, text: 'Hearing about peers’ big milestones or scrolling through updates sometimes triggers quiet self-comparison.' },
+        { id: 35, dim: 'identity', direction: 1, text: 'Once you make a purchase or turn down an invitation, you rarely dwell on regret afterward.' },
+        { id: 36, dim: 'identity', direction: -1, text: 'After an awkward comment or minor slip-up, you tend to replay the moment in your head later that night.' },
+        { id: 37, dim: 'identity', direction: 1, text: 'A rough setback stings briefly, but you usually bounce back quickly without letting it linger for days.' },
+        { id: 38, dim: 'identity', direction: -1, text: 'Even when life is going smoothly, a quiet inner voice nudges you to do better or stay on guard.' },
+        { id: 39, dim: 'identity', direction: 1, text: 'You feel steadily confident in your own instincts without needing much outside reassurance.' },
+        { id: 40, dim: 'identity', direction: -1, text: 'Feeling criticized or misunderstood by someone you respect can easily shake your mood for a while.' },
+      ];
+
+      /* 3. Role Color Themes */
+      const ROLE_THEMES = {
+        Analysts:  { hex: '#88619a', soft: '#f3edf6', border: '#d8c7e0', gradient: 'linear-gradient(135deg, #88619a 0%, #644575 100%)' },
+        Diplomats: { hex: '#33a474', soft: '#e6f6ef', border: '#b7e4cf', gradient: 'linear-gradient(135deg, #33a474 0%, #247854 100%)' },
+        Sentinels: { hex: '#4298b4', soft: '#eaf5f9', border: '#b9dde9', gradient: 'linear-gradient(135deg, #4298b4 0%, #2d6f86 100%)' },
+        Explorers: { hex: '#e4ae3a', soft: '#fdf6e6', border: '#f4dc9e', gradient: 'linear-gradient(135deg, #e4ae3a 0%, #c08a1d 100%)' },
+      };
+
+      /* 4. Complete 16-Type Lookup Dictionary */
+      const TYPE_PROFILES = {
+        INTJ: {
+          title: 'The Architect', role: 'Analysts', tagline: 'Strategic, independent thinkers with a quiet plan for everything.',
+          summary: 'You naturally look beneath the surface to spot patterns, design smarter systems, and map out long-range goals with steady self-direction.',
+          stack: { dom: 'Ni (Introverted Intuition)', aux: 'Te (Extraverted Thinking)', ter: 'Fi (Introverted Feeling)', inf: 'Se (Extraverted Sensing)' },
+          strengths: ['Long-term strategic foresight', 'Calm, objective problem-solving', 'High focus and intellectual independence'],
+          blindSpots: ['Can overlook emotional nuance until friction builds', 'May come across too blunt during critiques', 'Sometimes delays action while perfecting a plan'],
+          communication: 'Direct, thoughtful, and selective. You bond deepest through honest conversations, shared curiosity, and reliable follow-through.',
+          rhythm: 'Prefers intentional quiet blocks, uncluttered routines that support bigger goals, and unhurried time to recharge alone.',
+        },
+        INTP: {
+          title: 'The Logician', role: 'Analysts', tagline: 'Curious explorers driven to understand how everything works.',
+          summary: 'You thrive on first-principles reasoning, testing assumptions, and unraveling intriguing puzzles without feeling boxed in by rigid conventions.',
+          stack: { dom: 'Ti (Introverted Thinking)', aux: 'Ne (Extraverted Intuition)', ter: 'Si (Introverted Sensing)', inf: 'Fe (Extraverted Feeling)' },
+          strengths: ['First-principles analytical clarity', 'Original, out-of-the-box ideation', 'Open-minded objectivity'],
+          blindSpots: ['Over-analyzing everyday choices or chores', 'Keeping emotional reassurance too brief', 'Losing steam once a concept is understood'],
+          communication: 'Low-pressure, witty, and intellectually curious. You connect easily through banter, unconventional ideas, and mutual freedom.',
+          rhythm: 'Moves in waves of deep curiosity—immersed for hours in a fascinating topic, followed by relaxed, unstructured downtime.',
+        },
+        ENTJ: {
+          title: 'The Commander', role: 'Analysts', tagline: 'Decisive builders who turn ambitious visions into momentum.',
+          summary: 'You naturally bring structure, clarity, and forward drive to projects and groups, enjoying the challenge of making bold goals happen.',
+          stack: { dom: 'Te (Extraverted Thinking)', aux: 'Ni (Introverted Intuition)', ter: 'Se (Extraverted Sensing)', inf: 'Fi (Extraverted Feeling)' },
+          strengths: ['Turning broad ideas into clear action plans', 'Confident, decisive leadership', 'Spotting efficient paths forward under pressure'],
+          blindSpots: ['Growing impatient with slower pacing', 'Pushing hard at the expense of rest', 'Leading with logic when empathy is needed first'],
+          communication: 'Clear, energetic, and growth-focused. You show care by helping people solve problems, stay accountable, and reach their potential.',
+          rhythm: 'Fast-paced and goal-oriented—energized by momentum, organized priorities, and seeing tangible progress each week.',
+        },
+        ENTP: {
+          title: 'The Debater', role: 'Analysts', tagline: 'Quick-witted catalysts who love fresh twists and smart ideas.',
+          summary: 'You enjoy challenging the status quo, connecting unexpected dots, and finding clever workarounds whenever plans take a surprising turn.',
+          stack: { dom: 'Ne (Extraverted Intuition)', aux: 'Ti (Introverted Thinking)', ter: 'Fe (Extraverted Feeling)', inf: 'Si (Introverted Sensing)' },
+          strengths: ['Inventive brainstorming and reframing', 'Mental agility in fast conversations', 'Adaptability amid unexpected changes'],
+          blindSpots: ['Starting exciting projects without finishing all of them', 'Playful debating that accidentally stings', 'Restlessness with repetitive routines'],
+          communication: 'Lively, expressive, and mentally stimulating. You bond through humor, spirited debates, novelty, and shared experiments.',
+          rhythm: 'Thrives on variety, spontaneous conversations, and open-ended exploration rather than static, predictable schedules.',
+        },
+        INFJ: {
+          title: 'The Advocate', role: 'Diplomats', tagline: 'Insightful idealists guided by deep empathy and quiet vision.',
+          summary: 'You read emotional undercurrents effortlessly, seek genuine meaning in everyday choices, and care deeply about helping people grow.',
+          stack: { dom: 'Ni (Introverted Intuition)', aux: 'Fe (Extraverted Feeling)', ter: 'Ti (Introverted Thinking)', inf: 'Se (Extraverted Sensing)' },
+          strengths: ['Reading unspoken feelings and motivations', 'Deeply supportive one-on-one listening', 'Aligning daily life with meaningful values'],
+          blindSpots: ['Absorbing others’ stress and burning out quietly', 'Holding back personal needs to preserve peace', 'Expecting very high standards from yourself'],
+          communication: 'Warm, perceptive, and heartfelt. You prefer meaningful one-on-one conversations and authentic emotional closeness.',
+          rhythm: 'Balances reflective solitude with purposeful connection, favoring calm, harmonious spaces over chaotic crowds.',
+        },
+        INFP: {
+          title: 'The Mediator', role: 'Diplomats', tagline: 'Authentic, imaginative spirits anchored by strong inner values.',
+          summary: 'You experience life through a vivid inner world, valuing sincerity, personal integrity, and thoughtful compassion in everything you do.',
+          stack: { dom: 'Fi (Introverted Feeling)', aux: 'Ne (Extraverted Intuition)', ter: 'Si (Introverted Sensing)', inf: 'Te (Extraverted Thinking)' },
+          strengths: ['Deep sincerity and moral clarity', 'Creative imagination and storytelling', 'Non-judgmental empathy for others'],
+          blindSpots: ['Taking criticism deeply to heart', 'Putting off uninspiring practical errands', 'Struggling to set firm boundaries kindly'],
+          communication: 'Gentle, sincere, and expressive in trusted circles. You connect through shared values, creativity, and honest vulnerability.',
+          rhythm: 'Prefers unhurried days with room for creative outlets, quiet recharge, and living in alignment with personal meaning.',
+        },
+        ENFJ: {
+          title: 'The Protagonist', role: 'Diplomats', tagline: 'Warm connectors who bring people together around shared purpose.',
+          summary: 'You naturally tune into group energy, encourage others to shine, and build welcoming environments where everyone feels seen and supported.',
+          stack: { dom: 'Fe (Extraverted Feeling)', aux: 'Ni (Introverted Intuition)', ter: 'Se (Extraverted Sensing)', inf: 'Ti (Introverted Thinking)' },
+          strengths: ['Natural warmth and group alignment', 'Encouraging others with insight and care', 'Mediating tension with grace'],
+          blindSpots: ['Over-extending for others while neglecting self-care', 'Softening difficult truths too much', 'Feeling drained when care feels one-sided'],
+          communication: 'Encouraging, articulate, and relational. You express affection through presence, thoughtful check-ins, and active support.',
+          rhythm: 'Energized by meaningful social time, shared plans, and moving forward together toward encouraging milestones.',
+        },
+        ENFP: {
+          title: 'The Campaigner', role: 'Diplomats', tagline: 'Enthusiastic explorers who spark warmth and possibility.',
+          summary: 'You see bright potential in people and experiences alike, bringing contagious curiosity, heart, and spontaneity into everyday life.',
+          stack: { dom: 'Ne (Extraverted Intuition)', aux: 'Fi (Introverted Feeling)', ter: 'Te (Extraverted Thinking)', inf: 'Si (Introverted Sensing)' },
+          strengths: ['Generating optimism and creative sparks', 'Building warm, authentic rapport fast', 'Embracing change with openness'],
+          blindSpots: ['Over-committing to too many exciting plans', 'Dropping routine follow-through when novelty fades', 'Overthinking emotional shifts when tired'],
+          communication: 'Expressive, upbeat, and open-hearted. You bond through shared laughter, curiosity, and exploring fresh ideas together.',
+          rhythm: 'Loves varied days, spontaneous detours, lively company, and open horizons rather than rigid repetition.',
+        },
+        ISTJ: {
+          title: 'The Logistician', role: 'Sentinels', tagline: 'Steady, dependable realists who honor every commitment.',
+          summary: 'You value accuracy, clear expectations, and reliable follow-through—bringing calm stability and common sense to everyday life.',
+          stack: { dom: 'Si (Introverted Sensing)', aux: 'Te (Extraverted Thinking)', ter: 'Fi (Introverted Feeling)', inf: 'Ne (Extraverted Intuition)' },
+          strengths: ['Rock-solid dependability and consistency', 'Sharp memory for practical details', 'Calm composure under everyday pressure'],
+          blindSpots: ['Unease with sudden, unannounced pivots', 'Relying too heavily on familiar routines', 'Keeping personal feelings tightly guarded'],
+          communication: 'Clear, honest, and grounded. You show care through steady actions, keeping promises, and remembering what matters.',
+          rhythm: 'Finds ease in dependable routines, organized plans, and wrapping up responsibilities cleanly ahead of time.',
+        },
+        ISFJ: {
+          title: 'The Defender', role: 'Sentinels', tagline: 'Thoughtful anchors who create comfort and steady support.',
+          summary: 'You notice the small practical details that make loved ones feel cared for and work quietly to keep daily life warm and stable.',
+          stack: { dom: 'Si (Introverted Sensing)', aux: 'Fe (Extraverted Feeling)', ter: 'Ti (Introverted Thinking)', inf: 'Ne (Introverted Intuition)' },
+          strengths: ['Noticing practical needs before others ask', 'Patient, attentive loyalty', 'Creating calm, welcoming environments'],
+          blindSpots: ['Quietly taking on too much without asking for help', 'Holding in hurt feelings to keep harmony', 'Worrying excessively about change'],
+          communication: 'Kind, attentive, and supportive. You connect through everyday acts of care, thoughtful listening, and steady presence.',
+          rhythm: 'Values peaceful, familiar routines, meaningful traditions, and feeling prepared for the week ahead.',
+        },
+        ESTJ: {
+          title: 'The Executive', role: 'Sentinels', tagline: 'Practical organizers who bring clear order and follow-through.',
+          summary: 'You naturally cut through ambiguity, set fair standards, and keep group plans and responsibilities moving smoothly on schedule.',
+          stack: { dom: 'Te (Extraverted Thinking)', aux: 'Si (Introverted Sensing)', ter: 'Ne (Extraverted Intuition)', inf: 'Fi (Introverted Feeling)' },
+          strengths: ['Organizing logistics and shared plans cleanly', 'Direct, dependable communication', 'Pragmatic fairness and accountability'],
+          blindSpots: ['Sounding too rigid when flexibility helps', 'Tying self-worth too closely to productivity', 'Overlooking subtle feelings in fast decisions'],
+          communication: 'Straightforward, loyal, and hands-on. You show care by stepping up practically and keeping things running smoothly.',
+          rhythm: 'Thrives on structured days, clear lists, decisive momentum, and getting commitments handled early.',
+        },
+        ESFJ: {
+          title: 'The Consul', role: 'Sentinels', tagline: 'Warm community builders who keep everyone connected.',
+          summary: 'You cherish strong relationships, thoughtful hospitality, and helping friends and family feel included, heard, and supported.',
+          stack: { dom: 'Fe (Extraverted Feeling)', aux: 'Si (Introverted Sensing)', ter: 'Ne (Extraverted Intuition)', inf: 'Ti (Introverted Thinking)' },
+          strengths: ['Bringing people together with warmth', 'Attentive coordination of shared plans', 'Reading social cues smoothly'],
+          blindSpots: ['Taking strained harmony personally', 'Stretching yourself thin to please everyone', 'Hesitating to voice personal boundaries'],
+          communication: 'Warm, caring, and relational. You connect through shared meals, check-ins, celebrations, and genuine attentiveness.',
+          rhythm: 'Enjoys steady social rhythms, organized gatherings, and nurturing a welcoming everyday community.',
+        },
+        ISTP: {
+          title: 'The Virtuoso', role: 'Explorers', tagline: 'Cool-headed troubleshooters who master things hands-on.',
+          summary: 'You stay composed when real-world snags pop up, figuring out practical fixes quickly while valuing personal freedom and simplicity.',
+          stack: { dom: 'Ti (Introverted Thinking)', aux: 'Se (Extraverted Sensing)', ter: 'Ni (Introverted Intuition)', inf: 'Fe (Extraverted Feeling)' },
+          strengths: ['Calm troubleshooting under urgent pressure', 'Fast hands-on learning and skill mastery', 'Low-drama adaptability in the moment'],
+          blindSpots: ['Seeming distant when keeping thoughts private', 'Resisting rigid long-term plans', 'Tuning out prolonged emotional debates'],
+          communication: 'Laid-back, honest, and concise. You bond through shared activities, practical help, dry humor, and mutual space.',
+          rhythm: 'Prefers freedom to move at your own pace, tangible projects, and solving things directly as they arise.',
+        },
+        ISFP: {
+          title: 'The Adventurer', role: 'Explorers', tagline: 'Grounded, expressive spirits attuned to beauty and freedom.',
+          summary: 'You experience the present moment vividly, follow your own sense of authenticity, and appreciate calm, creative freedom.',
+          stack: { dom: 'Fi (Introverted Feeling)', aux: 'Se (Extraverted Sensing)', ter: 'Ni (Introverted Intuition)', inf: 'Te (Extraverted Thinking)' },
+          strengths: ['Strong aesthetic eye and present awareness', 'Gentle, non-judgmental empathy', 'Sincere, unpretentious authenticity'],
+          blindSpots: ['Avoiding conflict until pulling back quietly', 'Delaying long-range planning or admin', 'Feeling drained by overly rigid rules'],
+          communication: 'Quietly warm, observant, and genuine. You connect through shared experiences, thoughtful gestures, and easy acceptance.',
+          rhythm: 'Favors unhurried, sensory-rich moments—good music, cafes, nature, or craft—with room for spontaneous turns.',
+        },
+        ESTP: {
+          title: 'The Entrepreneur', role: 'Explorers', tagline: 'Energetic realists who think fast and dive into action.',
+          summary: 'You thrive in lively, real-time moments—spotting immediate opportunities, improvising smoothly, and turning intent into motion.',
+          stack: { dom: 'Se (Extraverted Sensing)', aux: 'Ti (Introverted Thinking)', ter: 'Fe (Extraverted Feeling)', inf: 'Ni (Introverted Intuition)' },
+          strengths: ['Sharp awareness and fast decision-making', 'Bringing bold energy into social spaces', 'Pragmatic, action-first resourcefulness'],
+          blindSpots: ['Acting on impulse before checking long-term risks', 'Growing bored with slow routine details', 'Missing quieter emotional undercurrents'],
+          communication: 'Bold, witty, and direct. You connect through shared adventures, lively banter, spontaneity, and real-time presence.',
+          rhythm: 'Lives in the present—energized by fast pace, hands-on variety, and improvising on the fly.',
+        },
+        ESFP: {
+          title: 'The Entertainer', role: 'Explorers', tagline: 'Vibrant connectors who bring joy and warmth to the moment.',
+          summary: 'You lift the mood wherever you go, savoring real-time experiences, warm company, and keeping everyday life playful and human.',
+          stack: { dom: 'Se (Extraverted Sensing)', aux: 'Fe (Extraverted Feeling)', ter: 'Ti (Introverted Thinking)', inf: 'Ni (Introverted Intuition)' },
+          strengths: ['Lifting group energy with warmth and humor', 'Making shared moments memorable', 'Adapting easily to people as things unfold'],
+          blindSpots: ['Putting off boring admin or long-term planning', 'Smoothing over tension instead of addressing it', 'Restlessness in isolated routines'],
+          communication: 'Expressive, affectionate, and fun-loving. You bond through shared laughter, encouragement, and vivid moments together.',
+          rhythm: 'Thrives on variety, social warmth, spontaneous outings, and enjoying life as it happens.',
+        },
+      };
+
+      /* 5. Application State */
+      const state = {
+        answers: {},     // { [questionId]: 1..7 }
+        currentPage: 0,  // 0..4
+        showAll: false,
+        lastReport: null,
+      };
+
+      /* 6. Toast Helper */
+      let toastTimer = null;
+      function showToast(msg) {
+        const toastEl = document.getElementById('toast');
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      /* 7. Escape HTML helper */
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* 8. Update Progress Bar & Answered/Unanswered Counts */
+      function updateProgress() {
+        const total = QUESTIONS.length;
+        const answered = Object.keys(state.answers).length;
+        const remaining = total - answered;
+        const pct = Math.round((answered / total) * 100);
+
+        document.getElementById('progressText').textContent = `${answered} / ${total} Answered`;
+        document.getElementById('unansweredText').textContent = remaining === 0 ? 'All complete!' : `${remaining} unanswered`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+
+        const hint = document.getElementById('pagerHint');
+        if (remaining === 0) {
+          hint.textContent = 'Ready — click See Results to view your profile!';
+        } else {
+          hint.textContent = `${remaining} unanswered (defaults to Neutral 4 if skipped)`;
+        }
+      }
+
+      /* 9. Render Dimension Tabs */
+      function renderTabs() {
+        const tabsBar = document.getElementById('tabsBar');
+        tabsBar.innerHTML = '';
+
+        DIMENSIONS.forEach((dim, idx) => {
+          const dimQs = QUESTIONS.filter((q) => q.dim === dim.key);
+          const count = dimQs.filter((q) => state.answers[q.id] !== undefined).length;
+          const isActive = !state.showAll && state.currentPage === idx;
+          const isComplete = count === dimQs.length;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tab-btn' + (isActive ? ' active' : '') + (isComplete ? ' complete' : '');
+          btn.innerHTML = `<span>${esc(dim.pageTitle.replace(/^\d+\.\s*/, ''))}</span><span class="tab-count">${count}/${dimQs.length}</span>`;
+          btn.addEventListener('click', () => {
+            state.showAll = false;
+            state.currentPage = idx;
+            syncToggleLabel();
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          tabsBar.appendChild(btn);
+        });
+      }
+
+      /* 10. Sync Show All / Paginated Toggle Label */
+      function syncToggleLabel() {
+        document.getElementById('toggleViewBtn').textContent = state.showAll ? 'Paginated View' : 'Show All 40 Questions';
+      }
+
+      /* 11. Render Questions (Paginated or All 40) */
+      function renderQuestions() {
+        renderTabs();
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+
+        const activeDims = state.showAll ? DIMENSIONS : [DIMENSIONS[state.currentPage]];
+
+        // 7-point bubbles: Left (1 Strongly Disagree purple) -> Neutral (4 grey) -> Right (7 Strongly Agree green)
+        const scale = [
+          { val: 1, cls: 'bubble-disagree b-lg', label: 'Strongly Disagree' },
+          { val: 2, cls: 'bubble-disagree b-md', label: 'Disagree' },
+          { val: 3, cls: 'bubble-disagree b-sm', label: 'Slightly Disagree' },
+          { val: 4, cls: 'bubble-neutral b-xs', label: 'Neutral' },
+          { val: 5, cls: 'bubble-agree b-sm', label: 'Slightly Agree' },
+          { val: 6, cls: 'bubble-agree b-md', label: 'Agree' },
+          { val: 7, cls: 'bubble-agree b-lg', label: 'Strongly Agree' },
+        ];
+
+        activeDims.forEach((dim) => {
+          const banner = document.createElement('div');
+          banner.className = 'section-banner';
+          banner.innerHTML = `
+            <div>
+              <h2>${esc(dim.pageTitle)}: ${esc(dim.leftLabel)} (${esc(dim.leftCode)}) vs. ${esc(dim.rightLabel)} (${esc(dim.rightCode)})</h2>
+              <p>${esc(dim.subtitle)}</p>
+            </div>
+            <span class="section-pill">8 Statements</span>
+          `;
+          container.appendChild(banner);
+
+          const list = document.createElement('div');
+          list.className = 'questions-list';
+          list.style.marginBottom = '24px';
+
+          QUESTIONS.filter((q) => q.dim === dim.key).forEach((q) => {
+            const chosen = state.answers[q.id];
+            const card = document.createElement('div');
+            card.className = 'question-card' + (chosen !== undefined ? ' answered' : '');
+
+            const chosenObj = scale.find((s) => s.val === chosen);
+            const statusText = chosenObj ? chosenObj.label : 'Unanswered';
+
+            const bubblesHtml = scale
+              .map((s) => {
+                const isSelected = chosen === s.val;
+                return `<button type="button" class="bubble-btn ${s.cls}${isSelected ? ' selected' : ''}" data-qid="${q.id}" data-val="${s.val}" title="${s.label}" aria-label="Q${q.id}: ${s.label}" aria-pressed="${isSelected}">${isSelected ? '✓' : ''}</button>`;
+              })
+              .join('');
+
+            card.innerHTML = `
+              <div class="question-top">
+                <p class="question-text"><span class="q-num">Q${q.id}</span>${esc(q.text)}</p>
+                <span class="q-status">${esc(statusText)}</span>
+              </div>
+              <div class="likert-row">
+                <span class="pole-label pole-disagree">Disagree</span>
+                <div class="bubbles-group">${bubblesHtml}</div>
+                <span class="pole-label pole-agree">Agree</span>
+              </div>
+            `;
+
+            card.querySelectorAll('.bubble-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const qid = Number(btn.getAttribute('data-qid'));
+                const val = Number(btn.getAttribute('data-val'));
+                state.answers[qid] = val;
+                updateProgress();
+                renderQuestions();
+              });
+            });
+
+            list.appendChild(card);
+          });
+
+          container.appendChild(list);
+        });
+
+        const prevBtn = document.getElementById('prevPageBtn');
+        const nextBtn = document.getElementById('nextPageBtn');
+        if (state.showAll) {
+          prevBtn.classList.add('hidden');
+          nextBtn.classList.add('hidden');
+        } else {
+          prevBtn.classList.remove('hidden');
+          nextBtn.classList.remove('hidden');
+          prevBtn.disabled = state.currentPage === 0;
+          nextBtn.disabled = state.currentPage === DIMENSIONS.length - 1;
+        }
+      }
+
+      /* 12. Compute 5-Dimension Scores (unanswered default to Neutral 4) */
+      function computeResults() {
+        const dims = DIMENSIONS.map((dim) => {
+          const qs = QUESTIONS.filter((q) => q.dim === dim.key);
+          let score = 0;
+          qs.forEach((q) => {
+            const raw = state.answers[q.id] !== undefined ? state.answers[q.id] : 4;
+            const norm = q.direction === 1 ? raw - 1 : 7 - raw; // 0..6
+            score += norm;
+          });
+          const maxScore = qs.length * 6; // 48
+          const leftPct = Math.round((score / maxScore) * 100);
+          const rightPct = 100 - leftPct;
+          const leftWins = leftPct >= 50;
+          const isFlexible = leftPct >= 45 && leftPct <= 55;
+
+          return {
+            ...dim,
+            leftPct,
+            rightPct,
+            leftWins,
+            winningCode: leftWins ? dim.leftCode : dim.rightCode,
+            winningLabel: leftWins ? dim.leftLabel : dim.rightLabel,
+            winningPct: leftWins ? leftPct : rightPct,
+            isFlexible,
+          };
+        });
+
+        const baseCode = dims.slice(0, 4).map((d) => d.winningCode).join('');
+        const idDim = dims[4];
+        const fullCode = baseCode + idDim.winningCode;
+        const profile = TYPE_PROFILES[baseCode];
+        const theme = ROLE_THEMES[profile.role];
+
+        return { dims, baseCode, fullCode, idDim, profile, theme };
+      }
+
+      /* 13. Render Detailed Results Report */
+      function showResults() {
+        const report = computeResults();
+        state.lastReport = report;
+        const { dims, fullCode, idDim, profile, theme } = report;
+
+        const identityText = idDim.winningCode === '-A'
+          ? `Assertive (-A) at ${idDim.winningPct}% — You tend to feel grounded in your choices, stay steady when plans shift, and bounce back from setbacks without lingering self-doubt.`
+          : `Turbulent (-T) at ${idDim.winningPct}% — You tend to be self-aware, conscientious, and motivated to keep improving. You notice subtle details and emotional shifts early, though you may replay slip-ups longer than needed.`;
+
+        const barsHtml = dims.map((d) => `
+          <div class="trait-bar-card">
+            <div class="trait-bar-head">
+              <div>
+                <span class="trait-name">${esc(d.pageTitle.replace(/^\d+\.\s*/, ''))}</span>
+                <span class="trait-winner-pill" style="background: ${theme.hex};">${d.winningPct}% ${esc(d.winningLabel)} (${esc(d.winningCode)})</span>
+              </div>
+              ${d.isFlexible
+                ? `<span class="flex-badge">⇄ Borderline / Flexible (45%–55%)</span>`
+                : `<span class="clear-badge">Clear Preference</span>`
+              }
+            </div>
+            <div class="trait-poles-text">
+              <span class="${d.leftWins ? 'pole-active' : ''}">${esc(d.leftLabel)} (${esc(d.leftCode)}): ${d.leftPct}%</span>
+              <span class="${!d.leftWins ? 'pole-active' : ''}">${d.rightPct}% :${esc(d.rightLabel)} (${esc(d.rightCode)})</span>
+            </div>
+            <div class="dual-bar-track">
+              <div class="dual-bar-left" style="width: ${d.leftPct}%; background: ${d.leftWins ? theme.hex : '#cbd5e1'};"></div>
+              <div class="dual-bar-right" style="width: ${d.rightPct}%; background: ${!d.leftWins ? theme.hex : '#cbd5e1'};"></div>
+            </div>
+          </div>
+        `).join('');
+
+        const strengthsHtml = profile.strengths
+          .map((s) => `<li><span class="list-dot" style="background: ${theme.hex};">✓</span><span>${esc(s)}</span></li>`)
+          .join('');
+
+        const blindSpotsHtml = profile.blindSpots
+          .map((b) => `<li><span class="list-dot list-dot-warn">!</span><span>${esc(b)}</span></li>`)
+          .join('');
+
+        document.getElementById('reportContent').innerHTML = `
+          <div class="report-card">
+            <div class="report-hero" style="background: ${theme.gradient};">
+              <div class="hero-top">
+                <span class="role-badge">${esc(profile.role)} Group</span>
+                <span style="font-size: 12px; opacity: 0.85;">${esc(new Date().toLocaleDateString())}</span>
+              </div>
+              <div class="hero-main">
+                <div>
+                  <div class="type-code">${esc(fullCode)}</div>
+                  <div class="type-name">${esc(profile.title)}</div>
+                  <p class="type-tagline">${esc(profile.tagline)}</p>
+                </div>
+                <div class="stack-box">
+                  <div class="stack-box-title">MBTI Cognitive Stack</div>
+                  <div class="stack-row"><strong>Dom:</strong> ${esc(profile.stack.dom)}</div>
+                  <div class="stack-row"><strong>Aux:</strong> ${esc(profile.stack.aux)}</div>
+                  <div class="stack-row"><strong>Ter:</strong> ${esc(profile.stack.ter)}</div>
+                  <div class="stack-row"><strong>Inf:</strong> ${esc(profile.stack.inf)}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="report-body">
+              <h2 class="report-section-title">Core Summary</h2>
+              <p class="prose-block" style="margin-bottom: 18px;">${esc(profile.summary)}</p>
+
+              <div class="identity-callout" style="background: ${theme.soft}; border-color: ${theme.border};">
+                <h3 style="color: ${theme.hex};">Identity Nuance: ${esc(idDim.winningLabel)} (${esc(idDim.winningCode)})</h3>
+                <p>${esc(identityText)}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-card">
+            <div class="report-body">
+              <h2 class="report-section-title">5-Dimension Trait Breakdown</h2>
+              <p class="report-section-sub">Dual-pole percentages across Energy, Mind, Nature, Tactics, and Identity.</p>
+              ${barsHtml}
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="insight-card">
+              <h2 class="report-section-title">Everyday Strengths</h2>
+              <p class="report-section-sub">Natural patterns that serve you well.</p>
+              <ul class="insight-list">${strengthsHtml}</ul>
+            </div>
+
+            <div class="insight-card">
+              <h2 class="report-section-title">Blind Spots &amp; Stress Triggers</h2>
+              <p class="report-section-sub">Tendencies to watch when tired or pressured.</p>
+              <ul class="insight-list">${blindSpotsHtml}</ul>
+            </div>
+          </div>
+
+          <div class="report-card">
+            <div class="report-body">
+              <h2 class="report-section-title">Communication &amp; Relationship Style</h2>
+              <p class="prose-block">${esc(profile.communication)}</p>
+              <div class="divider"></div>
+              <h2 class="report-section-title">Everyday Rhythm &amp; Pace</h2>
+              <p class="prose-block">${esc(profile.rhythm)}</p>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('testView').classList.add('hidden');
+        document.getElementById('reportView').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* 14. Copy Clean Text Summary to Clipboard */
+      function copySummary() {
+        const r = state.lastReport || computeResults();
+        const lines = [
+          `5-Dimension Personality Test Result`,
+          `===================================`,
+          `Type: ${r.fullCode} — ${r.profile.title} (${r.profile.role})`,
+          `Tagline: ${r.profile.tagline}`,
+          `Cognitive Stack: ${r.profile.stack.dom} | ${r.profile.stack.aux} | ${r.profile.stack.ter} | ${r.profile.stack.inf}`,
+          ``,
+          `Trait Breakdown:`,
+          ...r.dims.map((d) => `• ${d.pageTitle.replace(/^\d+\.\s*/, '')}: ${d.winningPct}% ${d.winningLabel} (${d.winningCode})${d.isFlexible ? ' [Borderline / Flexible]' : ''}`),
+          ``,
+          `Core Summary: ${r.profile.summary}`,
+          ``,
+          `Strengths: ${r.profile.strengths.join('; ')}`,
+          `Blind Spots: ${r.profile.blindSpots.join('; ')}`,
+          `Communication Style: ${r.profile.communication}`,
+          `Everyday Rhythm: ${r.profile.rhythm}`,
+        ].join('\n');
+
+        const ta = document.createElement('textarea');
+        ta.value = lines;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+
+        try {
+          document.execCommand('copy');
+          showToast(`Copied ${r.fullCode} summary to clipboard!`);
+        } catch (e) {
+          showToast('Could not copy automatically.');
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      /* 15. Download Standalone HTML Snapshot */
+      function downloadReport() {
+        const r = state.lastReport || computeResults();
+        const styleCss = document.querySelector('style').innerHTML;
+        const bodyHtml = document.getElementById('reportContent').innerHTML;
+        const filename = `personality-report-${r.fullCode.toLowerCase()}.html`;
+
+        const doc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(r.fullCode)} — ${esc(r.profile.title)} Report</title>
+  <style>${styleCss}</style>
+</head>
+<body>
+  <main class="container" style="padding-top: 28px;">
+    ${bodyHtml}
+  </main>
+</body>
+</html>`;
+
+        const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(`Downloaded ${filename}`);
+      }
+
+      /* 16. Fill Sample Answers (ENFP-A profile) */
+      function fillSampleAnswers() {
+        QUESTIONS.forEach((q) => {
+          if (q.dim === 'energy') state.answers[q.id] = q.direction === 1 ? 6 : 2;
+          if (q.dim === 'mind') state.answers[q.id] = q.direction === 1 ? 6 : 2;
+          if (q.dim === 'nature') state.answers[q.id] = q.direction === 1 ? 3 : 6;
+          if (q.dim === 'tactics') state.answers[q.id] = q.direction === 1 ? 3 : 6;
+          if (q.dim === 'identity') state.answers[q.id] = q.direction === 1 ? 6 : 3;
+        });
+        updateProgress();
+        renderQuestions();
+        showToast('Filled all 40 sample answers!');
+      }
+
+      /* 17. Restart Test */
+      function restartTest() {
+        state.answers = {};
+        state.currentPage = 0;
+        state.showAll = false;
+        state.lastReport = null;
+        document.getElementById('reportView').classList.add('hidden');
+        document.getElementById('testView').classList.remove('hidden');
+        syncToggleLabel();
+        updateProgress();
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Test restarted.');
+      }
+
+      /* 18. Wire All Event Listeners */
+      document.addEventListener('DOMContentLoaded', () => {
+        updateProgress();
+        syncToggleLabel();
+        renderQuestions();
+
+        document.getElementById('fillSampleBtn').addEventListener('click', fillSampleAnswers);
+        document.getElementById('toggleViewBtn').addEventListener('click', () => {
+          state.showAll = !state.showAll;
+          syncToggleLabel();
+          renderQuestions();
+        });
+        document.getElementById('restartHeaderBtn').addEventListener('click', restartTest);
+        document.getElementById('seeResultsHeaderBtn').addEventListener('click', showResults);
+        document.getElementById('seeResultsFooterBtn').addEventListener('click', showResults);
+
+        document.getElementById('prevPageBtn').addEventListener('click', () => {
+          if (state.currentPage > 0) {
+            state.currentPage -= 1;
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+        document.getElementById('nextPageBtn').addEventListener('click', () => {
+          if (state.currentPage < DIMENSIONS.length - 1) {
+            state.currentPage += 1;
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+
+        document.getElementById('editAnswersBtn').addEventListener('click', () => {
+          document.getElementById('reportView').classList.add('hidden');
+          document.getElementById('testView').classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.getElementById('retakeReportBtn').addEventListener('click', restartTest);
+        document.getElementById('copySummaryBtn').addEventListener('click', copySummary);
+        document.getElementById('downloadReportBtn').addEventListener('click', downloadReport);
+      });
+    })();
+  </script>
+</body>
+</html>
