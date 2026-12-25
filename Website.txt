@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vira Career Consultancy — Empowering Our Youth for a Brighter Tomorrow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Baby purple / light soothing purple design tokens */
+    :root {
+      --bg: #f7f5fc;
+      --surface: #ffffff;
+      --surface-alt: #ede9fe;
+      --ink: #3b3054;
+      --muted: #65597d;
+      --border: #dcd4ef;
+      --primary: #7c69a9;
+      --primary-dark: #5f4b8b;
+      --primary-soft: #ede9fe;
+      --accent: #5f4b8b;
+      --accent-highlight: #9d8cc7;
+      --accent-soft: #f3f0fc;
+      --success: #246b57;
+      --success-soft: #e9f6f1;
+      --warn: #8a5614;
+      --warn-soft: #fef6e7;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(95, 75, 139, 0.11);
+      --shadow-sm: 0 4px 14px rgba(59, 48, 84, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Header & Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(59, 48, 84, 0.05);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent-highlight) 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .nav-btn:hover { color: var(--primary-dark); background: var(--surface-alt); }
+    .nav-btn.active { color: #fff; background: var(--primary); }
+
+    .hamburger {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--primary-dark);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 20px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu .nav-btn { text-align: left; width: 100%; padding: 11px 14px; }
+
+    /* Main Sections */
+    main { flex: 1; padding: 32px 0 64px; }
+    .page-section { display: none; animation: fadeIn 0.25s ease; }
+    .page-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(124, 105, 169, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent {
+      background: var(--primary-dark);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(95, 75, 139, 0.25);
+    }
+    .btn-accent:hover { background: var(--ink); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-ghost {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { background: var(--border); }
+    .btn-sm { padding: 9px 16px; font-size: 13.5px; }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary-dark);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .section-subtitle {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin-bottom: 24px;
+    }
+
+    /* Home Hero */
+    .hero-card {
+      background: linear-gradient(135deg, #5f4b8b 0%, #7c69a9 56%, #9d8cc7 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: clamp(32px, 5vw, 56px);
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+    .hero-card h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      max-width: 18ch;
+      margin-bottom: 16px;
+    }
+    .hero-card p {
+      font-size: clamp(15.5px, 2vw, 17.5px);
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 58ch;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-card .btn-accent {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 6px 16px rgba(59, 48, 84, 0.18);
+    }
+    .hero-card .btn-accent:hover {
+      background: var(--surface-alt);
+    }
+    .hero-card .btn-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+    .hero-card .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+    .icon-circle.lilac {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--primary);
+    }
+    .highlight-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--primary-dark); }
+    .highlight-card p { font-size: 14px; color: var(--muted); }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .profile-card {
+      background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .avatar-monogram {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 3px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+    }
+    .profile-card h3 { font-size: 21px; font-weight: 800; margin-bottom: 4px; }
+    .profile-card .role { font-size: 13.5px; color: rgba(255,255,255,0.9); margin-bottom: 16px; }
+    .cred-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 3px;
+    }
+    .about-block { margin-bottom: 20px; }
+    .about-block h3 { font-size: 17px; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; }
+    .about-block p { font-size: 15px; color: var(--muted); }
+    .exp-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .exp-tag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    /* Services */
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .service-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .service-card h3 { font-size: 19px; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; }
+    .service-card p { font-size: 14.5px; color: var(--muted); }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      font: inherit;
+      font-size: 14.5px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(157, 140, 199, 0.35);
+    }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .error-text { font-size: 13px; font-weight: 600; color: #b91c1c; margin-top: 2px; }
+    .hint-text { font-size: 12.5px; color: var(--muted); }
+
+    .notice-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+      font-size: 13.5px;
+      color: var(--primary-dark);
+    }
+    .guardian-box {
+      background: var(--warn-soft);
+      border: 1px solid #f0cf92;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 13.5px;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary-dark);
+      flex-shrink: 0;
+    }
+
+    /* Alert Banners */
+    .alert {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .alert-success { background: var(--success-soft); border: 1px solid #a8dac7; color: #124835; }
+    .alert-info { background: var(--surface-alt); border: 1px solid var(--border); color: var(--primary-dark); }
+    .hidden { display: none !important; }
+
+    /* Career Test Wizard */
+    .progress-header { margin-bottom: 22px; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent-highlight) 100%);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .question-item {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .question-item.missing {
+      border-color: var(--primary-dark);
+      box-shadow: 0 0 0 2px rgba(157, 140, 199, 0.45);
+    }
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .q-num {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 8px;
+    }
+    .likert-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .likert-opt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 4px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .likert-opt:hover { border-color: var(--primary); background: var(--surface-alt); }
+    .likert-opt.selected {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+    .likert-opt .val { font-size: 16px; font-weight: 800; line-height: 1.2; }
+    .likert-opt .lbl { font-size: 10.5px; font-weight: 500; margin-top: 2px; opacity: 0.9; }
+
+    .wizard-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Report */
+    .report-hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, var(--accent-highlight) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+    .report-code {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      margin: 6px 0 8px;
+    }
+    .bar-row { margin-bottom: 14px; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent-highlight);
+      transition: width 0.5s ease;
+    }
+    .bar-fill.top { background: var(--primary-dark); }
+
+    .career-rec {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .career-rec h4 { font-size: 16px; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
+    .career-rec p { font-size: 13.5px; color: var(--muted); }
+
+    /* Contact */
+    .quote-card {
+      background: linear-gradient(135deg, var(--surface-alt) 0%, var(--bg) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      margin-top: 24px;
+    }
+    .quote-card blockquote {
+      font-size: clamp(17px, 2.5vw, 21px);
+      font-weight: 600;
+      color: var(--primary-dark);
+      max-width: 60ch;
+      margin: 0 auto 10px;
+      line-height: 1.45;
+    }
+    .quote-card cite { font-size: 14px; font-style: normal; font-weight: 700; color: var(--primary); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 48, 84, 0.45);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(59, 48, 84, 0.25);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal h3 { font-size: 20px; color: var(--primary-dark); margin-bottom: 12px; }
+    .modal p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .hamburger { display: inline-flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .likert-opt .lbl { display: none; }
+      .card { padding: 20px; }
+    }
+
+    @media print {
+      .navbar, footer, .no-print, .wizard-footer { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Responsive Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" data-nav="home" role="button" tabindex="0">
+        <div class="brand-mark">VC</div>
+        <div class="brand-text">
+          <span class="brand-name">Vira Career Consultancy</span>
+          <span class="brand-sub">By Hitankshi Vira</span>
+        </div>
+      </div>
+
+      <ul class="nav-links" aria-label="Main Navigation">
+        <li><button type="button" class="nav-btn active" data-nav="home">Home</button></li>
+        <li><button type="button" class="nav-btn" data-nav="about">About Me</button></li>
+        <li><button type="button" class="nav-btn" data-nav="services">Services</button></li>
+        <li><button type="button" class="nav-btn" data-nav="test">Career Test</button></li>
+        <li><button type="button" class="nav-btn" data-nav="book">Book Counselling</button></li>
+        <li><button type="button" class="nav-btn" data-nav="contact">Contact</button></li>
+      </ul>
+
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
+      <button type="button" class="nav-btn active" data-nav="home">Home</button>
+      <button type="button" class="nav-btn" data-nav="about">About Me</button>
+      <button type="button" class="nav-btn" data-nav="services">Services</button>
+      <button type="button" class="nav-btn" data-nav="test">Vira Career Test</button>
+      <button type="button" class="nav-btn" data-nav="book">Book Counselling</button>
+      <button type="button" class="nav-btn" data-nav="contact">Contact</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HOME SECTION -->
+    <section id="section-home" class="page-section active">
+      <div class="hero-card">
+        <div class="hero-badge">Free Community Career Guidance • Mumbai &amp; Online</div>
+        <h1>Empowering Our Youth for a Brighter Tomorrow</h1>
+        <p>
+          Vira Career Consultancy helps students, job seekers, and young professionals discover their natural strengths,
+          choose the right career path, and build strong applications with clarity and confidence.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-accent" data-nav="test">Take the Free Vira Career Test</button>
+          <button type="button" class="btn btn-outline" data-nav="book">Book Counselling</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="highlight-card">
+          <div class="icon-circle">🌱</div>
+          <h3>Free Guidance</h3>
+          <p>Offered as a gesture of gratitude to our community—honest, supportive career guidance at zero cost for core sessions.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="icon-circle lilac">🧭</div>
+          <h3>30-Question Test</h3>
+          <p>A simple, encouraging assessment combining personality traits and RIASEC career interests with an instant visual report.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="icon-circle">🗓️</div>
+          <h3>Weekend 1-on-1 Sessions</h3>
+          <p>Personalised counselling available on Saturdays and Sundays between 9:00 AM and 12:00 PM noon to fit your schedule.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="section-about" class="page-section">
+      <span class="section-eyebrow">About Me</span>
+      <h2 class="section-title">Meet Hitankshi Vira</h2>
+      <p class="section-subtitle">Helping students and young professionals turn confusion into clear, fulfilling direction.</p>
+
+      <div class="about-grid">
+        <aside class="profile-card">
+          <div class="avatar-monogram">HV</div>
+          <h3>Hitankshi Vira</h3>
+          <p class="role">Certified International Career Counselor</p>
+          <div>
+            <span class="cred-pill">LLB*</span>
+            <span class="cred-pill">MBA (Finance &amp; Business Analysis)</span>
+            <span class="cred-pill">B-Tech</span>
+          </div>
+        </aside>
+
+        <div class="card">
+          <div class="about-block">
+            <h3>My Journey &amp; Experience</h3>
+            <p>Alongside my corporate career in risk management and consulting, I am passionate about mentoring the next generation. Having worked across global organisations, I understand what employers truly look for and how to align education with real-world opportunities.</p>
+            <div class="exp-strip">
+              <span class="exp-tag">Senior Risk Manager, Barclays</span>
+              <span class="exp-tag">Ex-KPMG</span>
+              <span class="exp-tag">Ex-RBL</span>
+              <span class="exp-tag">Ex-Capgemini</span>
+            </div>
+          </div>
+
+          <div class="about-block">
+            <h3>Who I Help</h3>
+            <p>As a gesture of gratitude to our community, I offer free guidance to <strong>school students</strong>, <strong>college students</strong>, and <strong>young working professionals</strong> who want to identify their strengths, explore options, sharpen their resumes, or check if a role is the right fit.</p>
+          </div>
+
+          <div class="about-block" style="margin-bottom:0;">
+            <h3>My Approach</h3>
+            <p>Success isn't just about keeping pace with an ever-changing world—it's about finding a direction aligned with who you are. The right career should support your personal goals, leverage your natural strengths, and turn work from a matter of routine into a source of fulfillment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES SECTION -->
+    <section id="section-services" class="page-section">
+      <span class="section-eyebrow">How I Can Help You</span>
+      <h2 class="section-title">Services</h2>
+      <p class="section-subtitle">Practical, easy-to-follow support tailored for students and job seekers. Core community guidance is offered <strong>Free of Cost</strong>.</p>
+
+      <div class="grid-2">
+        <div class="service-card">
+          <div>
+            <span class="service-tag">Free of Cost</span>
+            <h3>1. Free Personality &amp; Career Interest Test</h3>
+            <p>A 30-question RIASEC and personality assessment covering 6 core areas. Get an instant visual report with your top strengths, suggested careers, and practical next steps.</p>
+          </div>
+          <div><button type="button" class="btn btn-primary btn-sm" data-nav="test">Start Free Test →</button></div>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <span class="service-tag">Free Community Guidance</span>
+            <h3>2. Resume Building</h3>
+            <p>Highlight your skills, projects, and achievements clearly so your resume stands out to colleges, internship coordinators, and hiring managers.</p>
+          </div>
+          <div><button type="button" class="btn btn-outline btn-sm" data-book-service="Resume Building">Book This Service</button></div>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <span class="service-tag">Free Community Guidance</span>
+            <h3>3. Interview &amp; Opportunity Preparation</h3>
+            <p>Practical tips for interviews, aptitude assessments, and entrance exams so you can walk into every opportunity feeling calm and prepared.</p>
+          </div>
+          <div><button type="button" class="btn btn-outline btn-sm" data-book-service="Interview & Opportunity Preparation">Book This Service</button></div>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <span class="service-tag">Free Community Guidance</span>
+            <h3>4. One-to-One Career Counselling</h3>
+            <p>A personal weekend conversation to explore different career options, talk through your test report, and gain real clarity on the path that fits you best.</p>
+          </div>
+          <div><button type="button" class="btn btn-outline btn-sm" data-book-service="One-to-One Career Counselling">Book This Service</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VIRA CAREER TEST SECTION -->
+    <section id="section-test" class="page-section">
+      <span class="section-eyebrow">Free Assessment</span>
+      <h2 class="section-title">Vira Career Test</h2>
+      <p class="section-subtitle">Answer 30 simple questions rated 1 to 5. One section at a time—takes about 5 minutes.</p>
+
+      <div class="card" id="testCard">
+        <div class="progress-header no-print">
+          <div class="progress-meta">
+            <span id="stepLabel">Step 1 of 7: Your Details &amp; Privacy</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div id="testAlert" class="alert alert-error hidden no-print"></div>
+
+        <!-- Step 0: Details & Privacy -->
+        <div id="test-step-0" class="test-step">
+          <h3 style="font-size:19px; color:var(--primary-dark); margin-bottom:16px;">Your Details</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="tName">Full Name *</label>
+              <input id="tName" type="text" placeholder="Enter your full name" />
+            </div>
+            <div class="field">
+              <label for="tEmail">Email Address *</label>
+              <input id="tEmail" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="tPhone">Phone Number *</label>
+              <input id="tPhone" type="tel" placeholder="e.g., 98200 12345" />
+            </div>
+            <div class="field">
+              <label for="tAge">Age *</label>
+              <input id="tAge" type="number" min="10" max="80" placeholder="e.g., 17" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="tEdu">Education / Current Stage *</label>
+            <select id="tEdu">
+              <option value="">Select your current stage</option>
+              <option value="School">School Student</option>
+              <option value="College">College Student</option>
+              <option value="Working Professional">Working Professional</option>
+              <option value="Job Seeker">Job Seeker</option>
+            </select>
+          </div>
+
+          <div class="notice-box">
+            <strong>Privacy Notice:</strong> Your name, contact details, test answers, and career report are used solely to provide personalised career guidance.
+            When you finish the test, your answers and full report will be emailed to <strong>Hitankshi.vira@gmail.com</strong> and a copy will be sent to you.
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="tConsent" />
+            <span>I agree that my answers and career report will be emailed to <strong>Hitankshi.vira@gmail.com</strong> and to me. *</span>
+          </label>
+
+          <!-- Dynamic Under-18 Guardian Consent -->
+          <div id="guardianBox" class="guardian-box hidden">
+            <p style="font-size:13.5px; font-weight:700; color:var(--warn); margin-bottom:10px;">
+              Parent / Guardian Consent Required (Under 18)
+            </p>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="tGuardianName">Parent / Guardian Full Name *</label>
+              <input id="tGuardianName" type="text" placeholder="Enter parent or guardian's name" />
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="tGuardianConsent" />
+              <span>I confirm that I am a parent/guardian consenting to this test and the emailing of the report. *</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Dynamic Question Steps (Sections 1–6) -->
+        <div id="test-questions-area" class="hidden"></div>
+
+        <!-- Results Report View -->
+        <div id="test-report-area" class="hidden"></div>
+
+        <!-- Wizard Controls -->
+        <div class="wizard-footer no-print" id="wizardFooter">
+          <button type="button" class="btn btn-ghost" id="prevStepBtn">← Previous</button>
+          <button type="button" class="btn btn-primary" id="nextStepBtn">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BOOK COUNSELLING SECTION -->
+    <section id="section-book" class="page-section">
+      <span class="section-eyebrow">Weekend Sessions</span>
+      <h2 class="section-title">Book Counselling</h2>
+      <p class="section-subtitle">Choose a convenient <strong>Saturday or Sunday</strong> slot between <strong>9:00 AM and 12:00 PM noon</strong>. All core guidance sessions are free of cost.</p>
+
+      <div class="card">
+        <div id="bookingAlert" class="alert alert-error hidden"></div>
+        <div id="bookingConfirmation" class="alert alert-success hidden"></div>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="bName">Full Name *</label>
+              <input id="bName" type="text" placeholder="Enter your full name" required />
+            </div>
+            <div class="field">
+              <label for="bEmail">Email Address *</label>
+              <input id="bEmail" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="bPhone">Phone Number *</label>
+              <input id="bPhone" type="tel" placeholder="e.g., 98200 12345" required />
+            </div>
+            <div class="field">
+              <label for="bService">Service Needed *</label>
+              <select id="bService" required>
+                <option value="One-to-One Career Counselling">One-to-One Career Counselling</option>
+                <option value="Free Personality & Career Interest Test Review">Free Personality &amp; Career Interest Test Review</option>
+                <option value="Resume Building">Resume Building</option>
+                <option value="Interview & Opportunity Preparation">Interview &amp; Opportunity Preparation</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bDate">Preferred Weekend Date (Sat / Sun) *</label>
+              <input id="bDate" type="date" required />
+              <span class="hint-text">Only Saturdays and Sundays are available.</span>
+              <span id="dateError" class="error-text hidden">Please select a Saturday or Sunday. Weekday bookings are not available.</span>
+            </div>
+            <div class="field">
+              <label for="bTime">Time Slot (9:00 AM – 12:00 PM Noon) *</label>
+              <select id="bTime" required>
+                <option value="">Select a time slot</option>
+                <option value="9:00–9:30 AM">9:00–9:30 AM</option>
+                <option value="9:30–10:00 AM">9:30–10:00 AM</option>
+                <option value="10:00–10:30 AM">10:00–10:30 AM</option>
+                <option value="10:30–11:00 AM">10:30–11:00 AM</option>
+                <option value="11:00–11:30 AM">11:00–11:30 AM</option>
+                <option value="11:30 AM–12:00 PM">11:30 AM–12:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bMessage">Message / What would you like to discuss?</label>
+            <textarea id="bMessage" placeholder="Share a little about your background, questions, or goals..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-accent" id="bookSubmitBtn">Submit Booking Request</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="section-contact" class="page-section">
+      <span class="section-eyebrow">Get in Touch</span>
+      <h2 class="section-title">Contact</h2>
+      <p class="section-subtitle">Please feel free to reach out—let's build a strong and empowered future together!</p>
+
+      <div class="grid-3">
+        <div class="highlight-card">
+          <div class="icon-circle">✉️</div>
+          <h3>Email</h3>
+          <p><a href="mailto:Hitankshi.vira@gmail.com" style="font-weight:600;">Hitankshi.vira@gmail.com</a></p>
+        </div>
+        <div class="highlight-card">
+          <div class="icon-circle lilac">📞</div>
+          <h3>Phone</h3>
+          <p><a href="tel:+919820012345" style="font-weight:600;">98200 12345</a></p>
+        </div>
+        <div class="highlight-card">
+          <div class="icon-circle">📍</div>
+          <h3>Location</h3>
+          <p style="font-weight:600; color:var(--primary-dark);">Mumbai, Maharashtra, India</p>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <blockquote>"When we empower our young people with the right guidance and opportunities, we empower not just individuals, but our entire community."</blockquote>
+        <cite>— Hitankshi Vira</cite>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Vira Career Consultancy • Hitankshi Vira</span>
+      <div>
+        <button type="button" id="openPrivacyBtn" style="background:none;border:none;color:var(--primary-dark);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;">Privacy Notice</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Notice Modal -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal">
+      <h3 id="privacyTitle">Privacy Notice</h3>
+      <p>Vira Career Consultancy respects your privacy. When you take the Vira Career Test or submit a counselling booking request, we collect your name, email, phone number, age, education stage, and your responses.</p>
+      <p>This information is used solely to generate your career report, email a copy to you and to <strong>Hitankshi.vira@gmail.com</strong>, and coordinate your requested counselling session.</p>
+      <p>For participants under 18 years of age, parent or guardian consent is required before completing the test. Your details are never sold or shared with third-party advertisers.</p>
+      <div style="text-align:right; margin-top:18px;">
+        <button type="button" class="btn btn-primary btn-sm" id="closePrivacyBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Configurable Google Apps Script Web App URL (no secret keys in frontend) */
+      const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+      /* 30 Original Questions (5 per RIASEC section, rated 1 to 5) */
+      const TEST_SECTIONS = [
+        {
+          code: "R",
+          title: "Section 1: Realistic & Hands-On (R)",
+          desc: "How you feel about practical tasks, building things, tools, and active environments.",
+          summary: "Practical, grounded, and action-oriented. You enjoy seeing tangible results from your effort.",
+          strengths: ["Hands-on problem solving", "Staying calm in practical situations", "Working well with tools, technology, or physical systems"],
+          careers: [
+            { name: "Mechanical / EV Systems Engineer", desc: "Design, test, and improve vehicles, machines, and clean-energy hardware." },
+            { name: "Aviation / Drone Operations Specialist", desc: "Operate and manage aircraft or UAV systems with precision and safety." },
+            { name: "Sports & Fitness Performance Coach", desc: "Help individuals improve physical strength, technique, and recovery." }
+          ],
+          questions: [
+            "I enjoy fixing, assembling, or figuring out how everyday gadgets and tools work.",
+            "I prefer learning by doing a practical activity rather than just reading about it.",
+            "I feel energised when working on a tangible project where I can see the physical result.",
+            "I stay steady and focused when troubleshooting something that suddenly stops working.",
+            "I would enjoy a career that includes movement, fieldwork, labs, or hands-on building."
+          ]
+        },
+        {
+          code: "I",
+          title: "Section 2: Investigative & Analytical (I)",
+          desc: "How you explore ideas, solve puzzles, analyse data, and ask 'why'.",
+          summary: "Curious, logical, and thoughtful. You like understanding how things work beneath the surface.",
+          strengths: ["Strong analytical thinking", "Spotting patterns and root causes", "Learning complex topics independently"],
+          careers: [
+            { name: "Data / Business Analyst", desc: "Turn numbers and trends into clear insights that help organisations decide." },
+            { name: "Software / AI Developer", desc: "Build smart applications and solve logical challenges using code." },
+            { name: "Medical / BioTech Researcher", desc: "Investigate health, science, and life-saving discoveries in labs." }
+          ],
+          questions: [
+            "I naturally ask 'why' and enjoy digging deeper to understand how something really works.",
+            "I like solving tricky puzzles, logic problems, or analysing numbers and facts.",
+            "Before making a big decision, I prefer researching evidence and weighing pros and cons.",
+            "I enjoy spotting mistakes, patterns, or hidden details that others might overlook.",
+            "I feel satisfied when I spend quiet, focused time figuring out a tough problem."
+          ]
+        },
+        {
+          code: "A",
+          title: "Section 3: Artistic & Creative (A)",
+          desc: "How you express yourself, imagine fresh ideas, and value originality.",
+          summary: "Imaginative, expressive, and original. You bring fresh perspectives and aesthetic care to your work.",
+          strengths: ["Creative thinking and storytelling", "Strong eye for design and detail", "Coming up with original solutions"],
+          careers: [
+            { name: "UI/UX & Product Designer", desc: "Design clean, user-friendly apps, websites, and digital experiences." },
+            { name: "Content, Media & Film Producer", desc: "Create compelling videos, stories, and campaigns for audiences." },
+            { name: "Brand & Communication Specialist", desc: "Shape how organisations look, sound, and connect with people." }
+          ],
+          questions: [
+            "I enjoy expressing my ideas through writing, design, visuals, music, or storytelling.",
+            "I often imagine new, unconventional ways to make ordinary things look or work better.",
+            "I feel most motivated when I have freedom to be original rather than following a rigid script.",
+            "I easily notice colours, layouts, tone, and how a story or design makes people feel.",
+            "I like turning abstract feelings or concepts into something people can see or experience."
+          ]
+        },
+        {
+          code: "S",
+          title: "Section 4: Social & Helping (S)",
+          desc: "How you connect with people, listen, teach, and support others.",
+          summary: "Warm, empathetic, and collaborative. You thrive when your work helps people grow and feel supported.",
+          strengths: ["Active listening and empathy", "Explaining ideas clearly to others", "Building trust and team harmony"],
+          careers: [
+            { name: "Teacher / Learning Designer", desc: "Guide students or professionals through engaging lessons and mentoring." },
+            { name: "Counsellor / Psychologist", desc: "Support mental well-being, career clarity, and personal growth." },
+            { name: "HR & People Partner", desc: "Build healthy workplace cultures, hiring processes, and employee support." }
+          ],
+          questions: [
+            "Friends and classmates often come to me when they need someone to listen or help.",
+            "I enjoy explaining a difficult topic to someone until they truly understand it.",
+            "I feel deeply fulfilled when my work makes a positive difference in someone's life.",
+            "I notice quickly when someone in a group feels left out, nervous, or upset.",
+            "I prefer collaborating and supporting a team over working completely alone all day."
+          ]
+        },
+        {
+          code: "E",
+          title: "Section 5: Enterprising & Leading (E)",
+          desc: "How you take initiative, persuade others, and drive projects forward.",
+          summary: "Confident, proactive, and goal-oriented. You enjoy taking ownership and rallying people toward a vision.",
+          strengths: ["Initiative and decision-making", "Persuasive communication", "Motivating people toward goals"],
+          careers: [
+            { name: "Product / Project Manager", desc: "Lead cross-functional teams to launch useful products and hit targets." },
+            { name: "Business Development / Marketing Lead", desc: "Grow partnerships, pitch ideas, and connect solutions to customers." },
+            { name: "Corporate Lawyer / Entrepreneur", desc: "Advocate, negotiate, or build ventures that solve real-world problems." }
+          ],
+          questions: [
+            "I am comfortable stepping up to take charge when a group needs clear direction.",
+            "I enjoy pitching ideas, debating viewpoints, and encouraging others to get on board.",
+            "Setting ambitious goals and finding ways to achieve them gives me a boost of energy.",
+            "I feel ready to make a fair call and move forward, even when not every detail is certain.",
+            "I would enjoy leading a project, team, or small business venture of my own."
+          ]
+        },
+        {
+          code: "C",
+          title: "Section 6: Conventional & Organised (C)",
+          desc: "How you plan, organise information, maintain accuracy, and follow through.",
+          summary: "Dependable, structured, and detail-focused. You bring calm order and high reliability to any team.",
+          strengths: ["Accuracy and attention to detail", "Time management and planning", "Creating reliable systems and checklists"],
+          careers: [
+            { name: "Chartered Accountant / Financial Analyst", desc: "Manage budgets, audits, taxes, and smart financial planning." },
+            { name: "Risk & Compliance Specialist", desc: "Protect organisations by ensuring rules, ethics, and processes stay strong." },
+            { name: "Operations & Supply Chain Coordinator", desc: "Keep schedules, inventory, and multi-team workflows running smoothly." }
+          ],
+          questions: [
+            "I feel calmer and more productive when my tasks, notes, or files are neatly organised.",
+            "I enjoy double-checking details, numbers, or checklists so nothing is missed.",
+            "I appreciate clear instructions, predictable schedules, and well-defined expectations.",
+            "I take pride in finishing commitments accurately and on time.",
+            "I am good at turning a messy list of tasks into a clear, step-by-step plan."
+          ]
+        }
+      ];
+
+      const LIKERT_LABELS = [
+        "Strongly Disagree",
+        "Disagree",
+        "Neutral",
+        "Agree",
+        "Strongly Agree"
+      ];
+
+      /* Navigation */
+      const navButtons = document.querySelectorAll("[data-nav]");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+
+      function showSection(sectionId) {
+        document.querySelectorAll(".page-section").forEach((sec) => {
+          sec.classList.toggle("active", sec.id === "section-" + sectionId);
+        });
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.nav === sectionId);
+        });
+        mobileMenu.classList.remove("open");
+        hamburgerBtn.setAttribute("aria-expanded", "false");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => showSection(btn.dataset.nav));
+      });
+
+      hamburgerBtn.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.toggle("open");
+        hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      /* Service -> Pre-select in Book Counselling */
+      document.querySelectorAll("[data-book-service]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const svc = btn.dataset.bookService;
+          document.getElementById("bService").value = svc;
+          showSection("book");
+        });
+      });
+
+      /* Privacy Modal */
+      const privacyModal = document.getElementById("privacyModal");
+      document.getElementById("openPrivacyBtn").addEventListener("click", () => privacyModal.classList.add("open"));
+      document.getElementById("closePrivacyBtn").addEventListener("click", () => privacyModal.classList.remove("open"));
+      privacyModal.addEventListener("click", (e) => {
+        if (e.target === privacyModal) privacyModal.classList.remove("open");
+      });
+
+      /* Career Test Wizard State */
+      const testState = {
+        step: 0, // 0 = Details, 1..6 = Sections, 7 = Report
+        answers: {}, // { "R_0": 1..5 }
+        user: {}
+      };
+
+      const ageInput = document.getElementById("tAge");
+      const guardianBox = document.getElementById("guardianBox");
+      ageInput.addEventListener("input", () => {
+        const ageVal = Number(ageInput.value);
+        guardianBox.classList.toggle("hidden", !(ageInput.value !== "" && ageVal > 0 && ageVal < 18));
+      });
+
+      function showTestAlert(msg) {
+        const el = document.getElementById("testAlert");
+        if (!msg) {
+          el.classList.add("hidden");
+          el.textContent = "";
+          return;
+        }
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function renderWizardStep() {
+        showTestAlert("");
+        const step0 = document.getElementById("test-step-0");
+        const qArea = document.getElementById("test-questions-area");
+        const rArea = document.getElementById("test-report-area");
+        const footer = document.getElementById("wizardFooter");
+        const prevBtn = document.getElementById("prevStepBtn");
+        const nextBtn = document.getElementById("nextStepBtn");
+        const stepLabel = document.getElementById("stepLabel");
+        const progressFill = document.getElementById("progressFill");
+        const progressPct = document.getElementById("progressPct");
+
+        const pct = Math.min(100, Math.round((testState.step / 7) * 100));
+        progressFill.style.width = pct + "%";
+        progressPct.textContent = pct + "%";
+
+        if (testState.step === 0) {
+          stepLabel.textContent = "Step 1 of 7: Your Details & Privacy";
+          step0.classList.remove("hidden");
+          qArea.classList.add("hidden");
+          rArea.classList.add("hidden");
+          footer.classList.remove("hidden");
+          prevBtn.style.visibility = "hidden";
+          nextBtn.textContent = "Start Questions →";
+          return;
+        }
+
+        if (testState.step >= 1 && testState.step <= 6) {
+          const sec = TEST_SECTIONS[testState.step - 1];
+          stepLabel.textContent = `Step ${testState.step + 1} of 7: ${sec.title}`;
+          step0.classList.add("hidden");
+          qArea.classList.remove("hidden");
+          rArea.classList.add("hidden");
+          footer.classList.remove("hidden");
+          prevBtn.style.visibility = "visible";
+          nextBtn.textContent = testState.step === 6 ? "View My Report →" : "Next Section →";
+
+          qArea.innerHTML = `
+            <div style="margin-bottom:18px;">
+              <h3 style="font-size:19px; color:var(--primary-dark); margin-bottom:4px;">${sec.title}</h3>
+              <p class="hint-text">${sec.desc}</p>
+            </div>
+            ${sec.questions.map((qText, qi) => {
+              const key = `${sec.code}_${qi}`;
+              const globalNum = (testState.step - 1) * 5 + qi + 1;
+              const selectedVal = testState.answers[key];
+              return `
+                <div class="question-item" id="item-${key}">
+                  <p class="q-text"><span class="q-num">Q${globalNum}</span>${qText}</p>
+                  <div class="likert-5">
+                    ${[1, 2, 3, 4, 5].map((val) => `
+                      <button type="button" class="likert-opt ${selectedVal === val ? "selected" : ""}" data-qkey="${key}" data-qval="${val}">
+                        <span class="val">${val}</span>
+                        <span class="lbl">${LIKERT_LABELS[val - 1]}</span>
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          `;
+
+          qArea.querySelectorAll(".likert-opt").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const k = btn.dataset.qkey;
+              const v = Number(btn.dataset.qval);
+              testState.answers[k] = v;
+              const item = document.getElementById("item-" + k);
+              item.classList.remove("missing");
+              item.querySelectorAll(".likert-opt").forEach((b) => {
+                b.classList.toggle("selected", Number(b.dataset.qval) === v);
+              });
+            });
+          });
+          return;
+        }
+
+        /* Step 7: Report */
+        stepLabel.textContent = "Complete! Your Vira Career Report";
+        step0.classList.add("hidden");
+        qArea.classList.add("hidden");
+        footer.classList.add("hidden");
+        rArea.classList.remove("hidden");
+        renderReport();
+      }
+
+      document.getElementById("prevStepBtn").addEventListener("click", () => {
+        if (testState.step > 0) {
+          testState.step -= 1;
+          renderWizardStep();
+          document.getElementById("testCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      document.getElementById("nextStepBtn").addEventListener("click", () => {
+        if (testState.step === 0) {
+          const name = document.getElementById("tName").value.trim();
+          const email = document.getElementById("tEmail").value.trim();
+          const phone = document.getElementById("tPhone").value.trim();
+          const age = Number(document.getElementById("tAge").value);
+          const edu = document.getElementById("tEdu").value;
+          const consent = document.getElementById("tConsent").checked;
+          const gName = document.getElementById("tGuardianName").value.trim();
+          const gConsent = document.getElementById("tGuardianConsent").checked;
+
+          if (!name || !email || !phone || !age || !edu) {
+            showTestAlert("Please fill in your name, email, phone, age, and education level to begin.");
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showTestAlert("Please enter a valid email address.");
+            return;
+          }
+          if (!consent) {
+            showTestAlert("Please tick the consent checkbox to allow your report to be emailed.");
+            return;
+          }
+          if (age < 18 && (!gName || !gConsent)) {
+            showTestAlert("Because you are under 18, please enter a parent/guardian's name and tick the guardian consent checkbox.");
+            return;
+          }
+          testState.user = {
+            name, email, phone, age, education: edu,
+            guardianName: age < 18 ? gName : "",
+            guardianConsent: age < 18 ? gConsent : false
+          };
+          testState.step = 1;
+          renderWizardStep();
+          document.getElementById("testCard").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+
+        if (testState.step >= 1 && testState.step <= 6) {
+          const sec = TEST_SECTIONS[testState.step - 1];
+          let firstMissing = null;
+          sec.questions.forEach((_, qi) => {
+            const key = `${sec.code}_${qi}`;
+            const el = document.getElementById("item-" + key);
+            if (!testState.answers[key]) {
+              el.classList.add("missing");
+              if (!firstMissing) firstMissing = el;
+            }
+          });
+          if (firstMissing) {
+            showTestAlert("Please rate all 5 questions in this section before continuing.");
+            firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          testState.step += 1;
+          renderWizardStep();
+          document.getElementById("testCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      function sendToAppsScript(payload, statusEl) {
+        if (!SCRIPT_URL || SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+          statusEl.className = "alert alert-info";
+          statusEl.innerHTML = "<strong>Recorded locally (Email not connected yet):</strong> Your report is displayed below. To enable automatic email delivery to <strong>Hitankshi.vira@gmail.com</strong> and the test taker, paste your deployed Google Apps Script Web App URL into <code>SCRIPT_URL</code> inside <code>index.html</code>.";
+          statusEl.classList.remove("hidden");
+          return;
+        }
+        statusEl.className = "alert alert-info";
+        statusEl.textContent = "Sending your report via email...";
+        statusEl.classList.remove("hidden");
+
+        fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        })
+          .then(() => {
+            statusEl.className = "alert alert-success";
+            statusEl.innerHTML = `<strong>Report sent!</strong> A copy has been queued for <strong>${testState.user.email}</strong> and <strong>Hitankshi.vira@gmail.com</strong>.`;
+          })
+          .catch(() => {
+            statusEl.className = "alert alert-error";
+            statusEl.textContent = "Could not send email automatically right now. Please print or save this report as PDF and email Hitankshi.vira@gmail.com.";
+          });
+      }
+
+      function renderReport() {
+        const scores = TEST_SECTIONS.map((sec) => {
+          let sum = 0;
+          sec.questions.forEach((_, qi) => { sum += Number(testState.answers[`${sec.code}_${qi}`] || 0); });
+          return { ...sec, score: sum };
+        });
+
+        const sorted = scores.slice().sort((a, b) => b.score - a.score);
+        const top3 = sorted.slice(0, 3);
+        const topCode = top3.map((s) => s.code).join("");
+        const primary = top3[0];
+        const topCareers = top3.flatMap((t) => t.careers.slice(0, 2));
+
+        const rArea = document.getElementById("test-report-area");
+        rArea.innerHTML = `
+          <div class="report-hero">
+            <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; opacity:0.9;">
+              Vira Career Report • ${testState.user.name} (${testState.user.education})
+            </div>
+            <div class="report-code">${topCode}</div>
+            <p style="font-size:15.5px; opacity:0.95; max-width:62ch;">
+              <strong>Primary Profile — ${primary.title.replace(/^Section \d+: /, "")}:</strong> ${primary.summary}
+            </p>
+          </div>
+
+          <div id="emailStatus" class="alert hidden"></div>
+
+          <h3 style="font-size:18px; color:var(--primary-dark); margin:20px 0 12px;">Your 6-Category Scores (out of 25)</h3>
+          <div style="margin-bottom:24px;">
+            ${scores.map((s) => {
+              const isTop = top3.some((t) => t.code === s.code);
+              const w = Math.round((s.score / 25) * 100);
+              return `
+                <div class="bar-row">
+                  <div class="bar-head">
+                    <span>${s.title.replace(/^Section \d+: /, "")}</span>
+                    <span>${s.score} / 25</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill ${isTop ? "top" : ""}" style="width:${w}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <h3 style="font-size:18px; color:var(--primary-dark); margin-bottom:10px;">Your Core Strengths</h3>
+          <ul style="padding-left:20px; color:var(--muted); margin-bottom:24px;">
+            ${top3.flatMap((t) => t.strengths.slice(0, 2)).map((st) => `<li style="margin-bottom:6px;">${st}</li>`).join("")}
+          </ul>
+
+          <h3 style="font-size:18px; color:var(--primary-dark); margin-bottom:12px;">Suggested Career Paths</h3>
+          <div class="grid-2" style="margin-bottom:24px;">
+            ${topCareers.map((c) => `
+              <div class="career-rec">
+                <h4>${c.name}</h4>
+                <p>${c.desc}</p>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="notice-box">
+            <strong>Practical Next Steps:</strong>
+            <ol style="margin:8px 0 0 18px; color:var(--primary-dark);">
+              <li style="margin-bottom:4px;">Pick 2 careers above that excite you most and read real day-in-the-life stories.</li>
+              <li style="margin-bottom:4px;">Talk through your report in a free 1-on-1 weekend session with Hitankshi Vira.</li>
+              <li>Save or print this report so you can bring it to your counselling session.</li>
+            </ol>
+          </div>
+
+          <div class="no-print" style="display:flex; flex-wrap:wrap; gap:12px; margin-top:20px;">
+            <button type="button" class="btn btn-accent" id="reportBookBtn">Book Free Counselling →</button>
+            <button type="button" class="btn btn-outline" onclick="window.print()">Print / Save PDF</button>
+            <button type="button" class="btn btn-ghost" id="retakeTestBtn">Retake Test</button>
+          </div>
+        `;
+
+        document.getElementById("reportBookBtn").addEventListener("click", () => {
+          document.getElementById("bName").value = testState.user.name || "";
+          document.getElementById("bEmail").value = testState.user.email || "";
+          document.getElementById("bPhone").value = testState.user.phone || "";
+          document.getElementById("bService").value = "Free Personality & Career Interest Test Review";
+          showSection("book");
+        });
+
+        document.getElementById("retakeTestBtn").addEventListener("click", () => {
+          testState.step = 0;
+          testState.answers = {};
+          renderWizardStep();
+        });
+
+        sendToAppsScript({
+          type: "career_test",
+          submittedAt: new Date().toISOString(),
+          recipientAdmin: "Hitankshi.vira@gmail.com",
+          user: testState.user,
+          topCode,
+          scores: scores.map((s) => ({ code: s.code, title: s.title, score: s.score })),
+          suggestedCareers: topCareers.map((c) => c.name),
+          answers: testState.answers
+        }, document.getElementById("emailStatus"));
+      }
+
+      /* Booking Form with Strict Weekend Validation */
+      const bDateInput = document.getElementById("bDate");
+      const dateError = document.getElementById("dateError");
+      const todayStr = new Date().toISOString().split("T")[0];
+      bDateInput.setAttribute("min", todayStr);
+
+      function isWeekendDate(dateStr) {
+        if (!dateStr) return false;
+        const parts = dateStr.split("-");
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        const day = d.getDay();
+        return day === 0 || day === 6; // 0 = Sunday, 6 = Saturday
+      }
+
+      bDateInput.addEventListener("change", () => {
+        if (bDateInput.value && !isWeekendDate(bDateInput.value)) {
+          dateError.classList.remove("hidden");
+        } else {
+          dateError.classList.add("hidden");
+        }
+      });
+
+      document.getElementById("bookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const alertEl = document.getElementById("bookingAlert");
+        const confEl = document.getElementById("bookingConfirmation");
+        alertEl.classList.add("hidden");
+        confEl.classList.add("hidden");
+
+        const name = document.getElementById("bName").value.trim();
+        const email = document.getElementById("bEmail").value.trim();
+        const phone = document.getElementById("bPhone").value.trim();
+        const service = document.getElementById("bService").value;
+        const date = bDateInput.value;
+        const timeSlot = document.getElementById("bTime").value;
+        const message = document.getElementById("bMessage").value.trim();
+
+        if (!name || !email || !phone || !date || !timeSlot) {
+          alertEl.textContent = "Please fill in all required fields including a weekend date and time slot.";
+          alertEl.classList.remove("hidden");
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          alertEl.textContent = "Please enter a valid email address.";
+          alertEl.classList.remove("hidden");
+          return;
+        }
+        if (!isWeekendDate(date)) {
+          dateError.classList.remove("hidden");
+          alertEl.textContent = "Please choose a Saturday or Sunday. Counselling sessions are only available on weekends.";
+          alertEl.classList.remove("hidden");
+          return;
+        }
+
+        const payload = {
+          type: "counselling_booking",
+          submittedAt: new Date().toISOString(),
+          recipientAdmin: "Hitankshi.vira@gmail.com",
+          name, email, phone, service, date, timeSlot, message
+        };
+
+        confEl.innerHTML = `
+          <strong>Booking Request Received!</strong><br />
+          Thank you, ${name}. We have recorded your request for <strong>${service}</strong> on
+          <strong>${date}</strong> at <strong>${timeSlot}</strong>. Hitankshi will confirm with you at <strong>${email}</strong>.
+        `;
+
+        if (!SCRIPT_URL || SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+          confEl.innerHTML += `<br /><br /><span style="font-size:13px;"><strong>Note:</strong> This request was recorded locally. To enable email delivery to <strong>Hitankshi.vira@gmail.com</strong>, paste your deployed Google Apps Script Web App URL into <code>SCRIPT_URL</code> inside <code>index.html</code>.</span>`;
+        } else {
+          fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        }
+        confEl.classList.remove("hidden");
+
+        document.getElementById("bookingForm").reset();
+        dateError.classList.add("hidden");
+        confEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      /* Initialize Test Wizard */
+      renderWizardStep();
+    })();
+  </script>
+</body>
+</html>
