@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vira Career Consultancy — Combined 3-Track Career &amp; 5-Dimension Personality Test</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-alt: #faf8f5;
+      --ink: #17202a;
+      --muted: #5b6770;
+      --border: #dfd9cf;
+      --primary: #1d4e56;
+      --primary-dark: #143940;
+      --primary-ink: #ffffff;
+      --accent: #c85a32;
+      --accent-soft: #fdf0ea;
+      --amber: #b4690e;
+      --amber-soft: #fef6e7;
+      --success: #1f6f54;
+      --success-soft: #eaf6f1;
+      --agree: #33a474;
+      --agree-soft: #e6f6ef;
+      --disagree: #88619a;
+      --disagree-soft: #f3edf6;
+      --neutral: #94a3b8;
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(23, 32, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px 68px;
+    }
+
+    /* Hero */
+    header.hero {
+      background: linear-gradient(135deg, #13353b 0%, #1d4e56 58%, #28646d 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    header.hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(23px, 3.6vw, 33px);
+      line-height: 1.18;
+    }
+    header.hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.92);
+      max-width: 78ch;
+      font-size: 14.5px;
+    }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    button, select, input[type="text"], input[type="search"] {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.06s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-accent:hover { background: #b14c27; }
+    .btn-ghost { background: var(--surface-alt); color: var(--ink); }
+    .btn-ghost:hover { background: #efeae1; }
+    .btn-nav.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-sm { padding: 7px 11px; font-size: 13px; }
+
+    /* Cards & Alerts */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 20px; }
+    .card h3 { margin: 22px 0 10px; font-size: 17px; }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .alert {
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .alert-warn { background: var(--amber-soft); border: 1px solid #f0cf92; color: #6e4105; }
+    .alert-trap { background: var(--accent-soft); border: 1px solid #f0b8a2; color: #7c2d12; }
+    .alert-ok { background: var(--success-soft); border: 1px solid #a8dac7; color: #124835; }
+
+    /* Intake */
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .track-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .track-card:hover { border-color: #9cb3b7; transform: translateY(-1px); }
+    .track-card.active { border-color: var(--primary); background: #eef6f7; }
+    .track-card h3 { margin: 0 0 4px; font-size: 16px; color: var(--primary-dark); }
+    .track-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .intake-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field select { width: 100%; }
+
+    /* Progress & Tabs */
+    .progress-wrap {
+      margin: 6px 0 0;
+      background: #e9e4db;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      width: 230px;
+      max-width: 100%;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #2c7a7b);
+      transition: width 0.2s ease;
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .tab-btn {
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn.complete:not(.active) { background: var(--success-soft); color: var(--success); border-color: #a8dac7; }
+
+    /* Part 1 Questions */
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+    }
+    .q-item.unanswered { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(200, 90, 50, 0.2); }
+    .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 7px; font-size: 12px; }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      background: #e2ecef;
+      color: var(--primary);
+    }
+    .pill-match { background: var(--success-soft); color: var(--success); }
+    .pill-warn { background: var(--amber-soft); color: var(--amber); border: 1px solid #f0cf92; }
+    .pill-synergy { background: var(--disagree-soft); color: #6b477a; }
+    .clue { color: var(--muted); font-style: italic; }
+
+    .dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 10px; }
+    .rating-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; }
+    .rating-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    .likert { display: flex; gap: 6px; }
+    .likert label {
+      flex: 1;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 0;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .likert input { display: none; }
+    .likert label.checked { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .rating-box.grind .likert label.checked { background: var(--accent); border-color: var(--accent); }
+
+    .choice-list { display: grid; gap: 7px; margin-top: 8px; }
+    .choice-opt {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    .choice-opt.checked { border-color: var(--primary); background: #eef6f7; }
+
+    /* Part 2: 5-Dimension Personality 7-Point Bubble Scale */
+    .part2-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 2px solid var(--border);
+    }
+    .dim-banner {
+      background: linear-gradient(135deg, #1d4e56 0%, #2b6a74 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .dim-banner h4 { margin: 0; font-size: 16px; }
+    .dim-banner p { margin: 2px 0 0; font-size: 13px; color: rgba(255,255,255,0.88); }
+
+    .pers-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .pers-card.answered { border-color: #a8dac7; }
+    .pers-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .pers-text { font-size: 15px; font-weight: 600; margin: 0; }
+    .pers-status { font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+
+    .likert7-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pole-lbl { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; user-select: none; }
+    .pole-disagree { color: var(--disagree); }
+    .pole-agree { color: var(--agree); }
+    .bubbles7 { display: flex; align-items: center; justify-content: center; gap: 10px; flex: 1; }
+    .b7 {
+      border-radius: 50%;
+      background: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: transparent;
+      transition: transform 0.12s ease, background 0.14s ease;
+    }
+    .b7:hover { transform: scale(1.08); }
+    .b7-lg { width: 40px; height: 40px; }
+    .b7-md { width: 34px; height: 34px; }
+    .b7-sm { width: 28px; height: 28px; }
+    .b7-xs { width: 24px; height: 24px; }
+    .b7-dis { border: 2.5px solid var(--disagree); }
+    .b7-dis.selected { background: var(--disagree); color: #fff; box-shadow: 0 0 0 3px rgba(136,97,154,0.22); }
+    .b7-neu { border: 2.5px solid var(--neutral); }
+    .b7-neu.selected { background: #64748b; border-color: #64748b; color: #fff; box-shadow: 0 0 0 3px rgba(100,116,139,0.22); }
+    .b7-agr { border: 2.5px solid var(--agree); }
+    .b7-agr.selected { background: var(--agree); color: #fff; box-shadow: 0 0 0 3px rgba(51,164,116,0.22); }
+
+    /* Report */
+    .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin: 14px 0; }
+    .score-tile { border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; background: var(--surface-alt); }
+    .score-tile .code { font-size: 21px; font-weight: 800; color: var(--primary); }
+    .score-tile .val { font-size: 20px; font-weight: 800; }
+
+    .report-layout { display: grid; grid-template-columns: 330px 1fr; gap: 18px; align-items: start; margin-bottom: 18px; }
+    @media (max-width: 860px) { .report-layout { grid-template-columns: 1fr; } }
+
+    .pers-hero {
+      border-radius: 14px;
+      padding: 18px 20px;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .pers-hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pers-code { font-size: 32px; font-weight: 900; line-height: 1.05; margin-top: 6px; }
+    .pers-stack { font-size: 12px; opacity: 0.92; margin-top: 8px; }
+
+    .trait-bar {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .trait-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    .flex-tag { font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); border: 1px solid #f0cf92; }
+    .dual-track { height: 9px; border-radius: 999px; background: #e5e0d7; overflow: hidden; display: flex; gap: 2px; }
+    .dual-fill-l, .dual-fill-r { height: 100%; }
+
+    /* 30-Day Plan */
+    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 12px; margin-top: 10px; }
+    .plan-step { border: 1px solid var(--border); border-top: 4px solid var(--primary); border-radius: 12px; padding: 13px 14px; background: var(--surface); font-size: 13.5px; }
+    .plan-step h4 { margin: 0 0 5px; font-size: 14px; color: var(--primary); }
+
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-top: 10px; }
+    table.cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); min-width: 720px; }
+    table.cmp-table th { background: var(--primary); color: #fff; text-align: left; padding: 10px 12px; font-weight: 700; }
+    table.cmp-table td { padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: top; }
+    table.cmp-table tr:nth-child(even) td { background: var(--surface-alt); }
+
+    /* 3-Tier Cards */
+    .tier-section { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 14px; margin-top: 10px; }
+    .rec-card {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 15px 16px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .rec-card.tier-pivot { border-left-color: var(--accent); }
+    .rec-card.tier-backup { border-left-color: var(--amber); }
+    .rec-card h4 { margin: 0; font-size: 15.5px; }
+    .rec-detail { font-size: 13.5px; margin: 0; }
+    .rec-detail strong { color: var(--primary); }
+    .rec-footer { margin-top: 4px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 13px; }
+
+    /* Directory */
+    .dir-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .role-card { border: 1px solid var(--border); border-radius: 11px; padding: 13px; background: var(--surface-alt); }
+    .role-card h4 { margin: 0 0 4px; font-size: 14.5px; }
+    .role-card .meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 680px) {
+      .toolbar { position: static; }
+      header.hero { padding: 22px 20px; }
+      .card { padding: 16px; }
+      .likert7-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .bubbles7 { justify-content: space-between; gap: 4px; }
+      .b7-lg { width: 36px; height: 36px; }
+      .b7-md { width: 31px; height: 31px; }
+      .b7-sm { width: 26px; height: 26px; }
+      .b7-xs { width: 22px; height: 22px; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card, .rec-card, .plan-step { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">VIRA CAREER CONSULTANCY • COMBINED 2026 EDITION</div>
+      <h1>3-Track Career Discovery + 5-Dimension Personality Test</h1>
+      <p>
+        Complete 88-item combined engine: <strong>Part 1 (48 items)</strong> tracks RIASEC Interest vs. Real-Life Grind, Work Style &amp; 2026 Indian scenarios;
+        <strong>Part 2 (40 items)</strong> maps your 16-type MBTI + <strong>-A/-T Identity</strong> profile. Together they power a joint synergy match score, 30-day plan, and 3-tier roadmap.
+      </p>
+    </header>
+
+    <div class="toolbar no-print">
+      <div class="toolbar-group">
+        <button type="button" class="btn-ghost btn-sm btn-nav active" data-action="go-intake" data-nav="intake">1. Track &amp; Intake</button>
+        <button type="button" class="btn-ghost btn-sm btn-nav" data-action="go-test" data-nav="test">2. Assessment (88)</button>
+        <button type="button" class="btn-ghost btn-sm btn-nav" data-action="go-report" data-nav="report">3. Combined Report</button>
+        <button type="button" class="btn-ghost btn-sm btn-nav" data-action="go-directory" data-nav="directory">4. 26-Role Directory</button>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="btn-ghost btn-sm" data-action="demo-fill">Demo Fill (All 88)</button>
+        <button type="button" class="btn-ghost btn-sm" data-action="clear-draft">Reset Draft</button>
+        <button type="button" class="btn-primary btn-sm" data-action="print-report">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div id="draft-banner" class="alert alert-warn hidden no-print"></div>
+    <div id="status-banner" class="alert alert-trap hidden no-print"></div>
+
+    <!-- SCREEN 1: TRACK & INTAKE -->
+    <section id="screen-intake" class="card">
+      <h2>Choose Your Track &amp; Intake Details</h2>
+      <p class="muted">
+        Per-track drafts save automatically to <code>localStorage</code>. Each track loads its own 48 RIASEC/work-style/scenario items plus the shared 40-item 5-Dimension Personality test.
+      </p>
+
+      <div class="track-grid" id="track-cards">
+        <div class="track-card active" data-track="school" role="button" tabindex="0">
+          <h3>School Students (Classes 8–12)</h3>
+          <p>Everyday situations, physical &amp; modern career clues, and stream/entrance guidance.</p>
+        </div>
+        <div class="track-card" data-track="college" role="button" tabindex="0">
+          <h3>College Students (UG / PG)</h3>
+          <p>Campus, internship, capstone, and higher-study trade-offs aligned with your degree field.</p>
+        </div>
+        <div class="track-card" data-track="professional" role="button" tabindex="0">
+          <h3>Working Professionals</h3>
+          <p>Workplace ownership, AI shifts, P&amp;L/stakeholder depth, and a 30-day transition plan.</p>
+        </div>
+      </div>
+
+      <div class="intake-grid">
+        <div class="field">
+          <label for="user-name">Full Name</label>
+          <input id="user-name" type="text" placeholder="e.g., Ananya Nair" />
+        </div>
+        <div class="field">
+          <label for="user-city">City</label>
+          <input id="user-city" type="text" placeholder="e.g., Mumbai" />
+        </div>
+        <div class="field" id="stage-field-school">
+          <label for="school-class">Class / Board</label>
+          <select id="school-class">
+            <option value="Class 8–9 (CBSE/ICSE)">Class 8–9 (CBSE/ICSE)</option>
+            <option value="Class 10">Class 10</option>
+            <option value="Class 11–12 Science">Class 11–12 Science</option>
+            <option value="Class 11–12 Commerce">Class 11–12 Commerce</option>
+            <option value="Class 11–12 Humanities/Arts">Class 11–12 Humanities/Arts</option>
+          </select>
+        </div>
+        <div class="field hidden" id="stage-field-field">
+          <label for="field-select">Field of Study / Work</label>
+          <select id="field-select">
+            <option value="Tech & AI">Tech &amp; AI</option>
+            <option value="Aviation & Defence">Aviation &amp; Defence</option>
+            <option value="Design & Media">Design &amp; Media</option>
+            <option value="Health & BioTech">Health &amp; BioTech</option>
+            <option value="Finance & Law">Finance &amp; Law</option>
+            <option value="Operations & Leadership">Operations &amp; Leadership</option>
+          </select>
+        </div>
+        <div class="field hidden" id="stage-field-exp">
+          <label for="exp-band">Experience Band</label>
+          <select id="exp-band">
+            <option value="0–3 yrs">0–3 years</option>
+            <option value="4–10 yrs">4–10 years</option>
+            <option value="10+ yrs">10+ years</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn-primary" data-action="start-test">Start Combined Assessment →</button>
+        <button type="button" class="btn-ghost" data-action="demo-fill">Demo Fill (All 88)</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: COMBINED ASSESSMENT (48 RIASEC + 40 PERSONALITY) -->
+    <section id="screen-test" class="card hidden">
+      <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
+        <div>
+          <h2 id="test-heading">Combined Assessment</h2>
+          <div class="muted" id="test-subheading"></div>
+        </div>
+        <div style="text-align:right;">
+          <strong id="progress-label">0 / 88 completed</strong>
+          <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+        </div>
+      </div>
+
+      <h3>Part 1A: Dual Situation-Based RIASEC (36 Items — Interest vs. Real-Life Grind)</h3>
+      <p class="muted">Rate <strong>1</strong> (Strongly Dislike) to <strong>5</strong> (Love) for both <strong>Interest</strong> and <strong>Real-Life Grind</strong>.</p>
+      <div class="tabs" id="riasec-tabs"></div>
+      <div id="riasec-container"></div>
+
+      <h3>Part 1B: Work-Style Checks (6 Items)</h3>
+      <div id="workstyle-container"></div>
+
+      <h3>Part 1C: Modern 2026 Indian Real-Life Scenarios (6 Items)</h3>
+      <div id="scenario-container"></div>
+
+      <div class="part2-header">
+        <div>
+          <h3 style="margin:0;">Part 2: 5-Dimension Personality Test (40 Items)</h3>
+          <div class="muted" id="pers-progress-label">0 / 40 answered (skipped items default to Neutral 4)</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-ghost btn-sm" id="pers-toggle-all" data-action="toggle-pers-all">Show All 40</button>
+          <button type="button" class="btn-ghost btn-sm" id="pers-prev-btn" data-action="pers-prev">← Prev Dim</button>
+          <button type="button" class="btn-ghost btn-sm" id="pers-next-btn" data-action="pers-next">Next Dim →</button>
+        </div>
+      </div>
+      <div class="tabs" id="pers-tabs"></div>
+      <div id="pers-container"></div>
+
+      <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn-primary" data-action="submit-test">Calculate Combined Report</button>
+        <button type="button" class="btn-ghost hidden" id="jump-unanswered-btn" data-action="jump-unanswered">Jump to First Unanswered (Part 1)</button>
+        <button type="button" class="btn-ghost" data-action="demo-fill">Demo Fill (All 88)</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: COMBINED REPORT & ROADMAP -->
+    <section id="screen-report" class="card hidden">
+      <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
+        <div>
+          <h2>Combined Career &amp; Personality Report</h2>
+          <div class="muted" id="report-meta"></div>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-ghost btn-sm" data-action="go-test">Edit Answers</button>
+          <button type="button" class="btn-accent btn-sm" data-action="print-report">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div class="score-grid" id="score-tiles"></div>
+
+      <div class="report-layout">
+        <div>
+          <div class="card" style="margin:0 0 14px; padding:16px;">
+            <h3 style="margin-top:0;">Interest vs. Real-Life Grind Radar</h3>
+            <svg id="radar-svg" viewBox="0 0 300 280" width="100%" aria-label="RIASEC Radar Chart"></svg>
+            <div class="muted" style="font-size:12px; margin-top:6px;">
+              <span style="color:#1d4e56; font-weight:700;">■ Interest (teal)</span> &nbsp;
+              <span style="color:#c85a32; font-weight:700;">■ Real-Life Grind (terracotta)</span>
+            </div>
+          </div>
+          <div id="personality-snapshot" class="card" style="margin:0; padding:16px;"></div>
+        </div>
+        <div>
+          <div id="pathway-box" class="alert alert-ok" style="margin-top:0;"></div>
+          <div id="glamour-traps"></div>
+          <div id="workstyle-summary" class="card" style="margin:12px 0 0; padding:16px;"></div>
+        </div>
+      </div>
+
+      <div id="action-plan-box" class="card" style="margin-top:16px; background:var(--surface-alt);"></div>
+
+      <div style="margin-top:20px;">
+        <h3 style="margin:0 0 4px;">Top 5 At-a-Glance Comparison</h3>
+        <p class="muted" style="margin:0;">Ranked by Joint Fit Score (RIASEC blend + Grind alignment + Scenario bonus + Personality/Role synergy + Field bonus − Glamour Trap penalty).</p>
+        <div id="comparison-table-wrap" class="table-wrap"></div>
+      </div>
+
+      <div id="structured-recommendations"></div>
+    </section>
+
+    <!-- SCREEN 4: 26-ROLE DIRECTORY -->
+    <section id="screen-directory" class="card hidden">
+      <h2>26-Role Modern Indian Career Directory</h2>
+      <p class="muted">Search and filter by RIASEC code, domain, keyword, or MBTI/role synergy.</p>
+      <div class="dir-controls">
+        <input id="dir-search" type="search" placeholder="Search role, MBTI type, skill, e.g., Pilot, INTJ, BioTech..." style="flex:1; min-width:220px;" />
+        <select id="dir-code">
+          <option value="ALL">All RIASEC Codes</option>
+          <option value="R">R — Realistic</option>
+          <option value="I">I — Investigative</option>
+          <option value="A">A — Artistic</option>
+          <option value="S">S — Social</option>
+          <option value="E">E — Enterprising</option>
+          <option value="C">C — Conventional</option>
+        </select>
+        <select id="dir-domain">
+          <option value="ALL">All Domains</option>
+          <option value="Tech & AI">Tech &amp; AI</option>
+          <option value="Aviation & Defence">Aviation &amp; Defence</option>
+          <option value="Design & Media">Design &amp; Media</option>
+          <option value="Health & BioTech">Health &amp; BioTech</option>
+          <option value="Finance & Law">Finance &amp; Law</option>
+          <option value="Operations & Leadership">Operations &amp; Leadership</option>
+        </select>
+      </div>
+      <div class="muted" id="dir-count" style="margin-bottom:10px; font-size:13px;"></div>
+      <div id="dir-grid" class="dir-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CODES = ["R", "I", "A", "S", "E", "C"];
+      const CODE_NAMES = {
+        R: "Realistic",
+        I: "Investigative",
+        A: "Artistic",
+        S: "Social",
+        E: "Enterprising",
+        C: "Conventional"
+      };
+
+      const ROLE_THEMES = {
+        Analysts:  { hex: "#88619a", gradient: "linear-gradient(135deg, #88619a 0%, #644575 100%)" },
+        Diplomats: { hex: "#33a474", gradient: "linear-gradient(135deg, #33a474 0%, #247854 100%)" },
+        Sentinels: { hex: "#4298b4", gradient: "linear-gradient(135deg, #4298b4 0%, #2d6f86 100%)" },
+        Explorers: { hex: "#c88a1d", gradient: "linear-gradient(135deg, #d89b28 0%, #a56e12 100%)" }
+      };
+
+      const DIMENSIONS = [
+        { key: "energy", pageTitle: "1. Energy", subtitle: "How you recharge, socialize, and respond to lively everyday moments.", leftCode: "E", leftLabel: "Extraverted", rightCode: "I", rightLabel: "Introverted" },
+        { key: "mind", pageTitle: "2. Mind", subtitle: "How you notice details, follow curiosity, and interpret ideas.", leftCode: "N", leftLabel: "Intuitive", rightCode: "S", rightLabel: "Observant" },
+        { key: "nature", pageTitle: "3. Nature", subtitle: "How you weigh fairness, logic, empathy, and tense rooms.", leftCode: "T", leftLabel: "Thinking", rightCode: "F", rightLabel: "Feeling" },
+        { key: "tactics", pageTitle: "4. Tactics", subtitle: "How you approach trips, plans, unexpected detours, and daily habits.", leftCode: "J", leftLabel: "Judging", rightCode: "P", rightLabel: "Prospecting" },
+        { key: "identity", pageTitle: "5. Identity", subtitle: "How you handle peer comparisons, regret, setbacks, and self-assurance.", leftCode: "-A", leftLabel: "Assertive", rightCode: "-T", rightLabel: "Turbulent" }
+      ];
+
+      const PERS_QUESTIONS = [
+        { id: 1, dim: "energy", direction: 1, text: "At a bustling weekend cafe, you naturally strike up a light chat with a stranger while waiting for your order." },
+        { id: 2, dim: "energy", direction: -1, text: "After a lively group dinner, you look forward to a quiet hour alone before going to sleep." },
+        { id: 3, dim: "energy", direction: 1, text: "When mulling over a big personal choice, calling a friend to talk it out aloud helps you think clearly." },
+        { id: 4, dim: "energy", direction: -1, text: "In an active group chat, you usually read along quietly and reply only when you have something specific to add." },
+        { id: 5, dim: "energy", direction: 1, text: "Spending a sluggish afternoon around upbeat, talkative people quickly recharges your mood." },
+        { id: 6, dim: "energy", direction: -1, text: "When texting back takes real mental effort, you often leave messages unread until you have quiet headspace." },
+        { id: 7, dim: "energy", direction: 1, text: "Hosting a casual hangout at your place feels exciting rather than exhausting." },
+        { id: 8, dim: "energy", direction: -1, text: "An entire Sunday with zero social plans sounds like the best kind of reset, not a wasted weekend." },
+
+        { id: 9, dim: "mind", direction: 1, text: "During a quiet walk or commute, your mind drifts easily into 'what if' scenarios and big future ideas." },
+        { id: 10, dim: "mind", direction: -1, text: "When stepping into a new restaurant or friend's apartment, you quickly notice small details like lighting, layout, or decor." },
+        { id: 11, dim: "mind", direction: 1, text: "When picking up a new hobby, you love understanding the overarching concept before memorizing the basic rules." },
+        { id: 12, dim: "mind", direction: -1, text: "When assembling furniture or cooking a new recipe, you prefer following concrete, step-by-step instructions." },
+        { id: 13, dim: "mind", direction: 1, text: "You often connect a random movie scene or song lyric to a broader pattern in everyday life." },
+        { id: 14, dim: "mind", direction: -1, text: "You trust real-world experience and things you can verify firsthand far more than abstract theories." },
+        { id: 15, dim: "mind", direction: 1, text: "Late-night conversations about hypothetical twists or future trends keep you hooked longer than everyday catch-up." },
+        { id: 16, dim: "mind", direction: -1, text: "You naturally remember practical specifics like exact directions, prices, or what someone wore last time you met." },
+
+        { id: 17, dim: "nature", direction: 1, text: "When a friend brings you a messy dilemma, your first instinct is to map out the pros, cons, and logical next move." },
+        { id: 18, dim: "nature", direction: -1, text: "You can walk into a tense room and immediately pick up on who feels awkward or quietly upset." },
+        { id: 19, dim: "nature", direction: 1, text: "Applying the same fair rule to everyone matters more to you than bending it out of sympathy." },
+        { id: 20, dim: "nature", direction: -1, text: "A moving film ending or a friend's tough week genuinely tugs at your emotions right away." },
+        { id: 21, dim: "nature", direction: 1, text: "During a disagreement, getting the facts and reasoning right matters more than softening how it sounds." },
+        { id: 22, dim: "nature", direction: -1, text: "Before choosing a side in a group debate, you weigh how the outcome will affect everyone's feelings." },
+        { id: 23, dim: "nature", direction: 1, text: "You prefer blunt, honest feedback from people you trust even if the delivery feels a little sharp." },
+        { id: 24, dim: "nature", direction: -1, text: "You naturally go out of your way at gatherings to make sure nobody feels left out of the conversation." },
+
+        { id: 25, dim: "tactics", direction: 1, text: "Packing your bags well ahead of a trip helps you feel relaxed before heading out the door." },
+        { id: 26, dim: "tactics", direction: -1, text: "Spotting an unexpected street detour or hidden cafe mid-walk easily tempts you to abandon your route." },
+        { id: 27, dim: "tactics", direction: 1, text: "Setting a clear time to knock out weekend errands feels much better than leaving them loosely open." },
+        { id: 28, dim: "tactics", direction: -1, text: "A tightly scheduled vacation itinerary starts to feel stifling rather than exciting." },
+        { id: 29, dim: "tactics", direction: 1, text: "Leaving an open decision hanging in the back of your mind bothers you until you settle it." },
+        { id: 30, dim: "tactics", direction: -1, text: "When rain cancels outdoor weekend plans, you actually enjoy improvising something brand new on the fly." },
+        { id: 31, dim: "tactics", direction: 1, text: "You prefer locking in group dinner spots and times early rather than playing it by ear." },
+        { id: 32, dim: "tactics", direction: -1, text: "You often get your best bursts of energy when tackling a personal project spontaneously instead of scheduling it." },
+
+        { id: 33, dim: "identity", direction: 1, text: "When travel plans fall apart unexpectedly, you stay calm and trust you will sort it out smoothly." },
+        { id: 34, dim: "identity", direction: -1, text: "Hearing about peers' big milestones or scrolling through updates sometimes triggers quiet self-comparison." },
+        { id: 35, dim: "identity", direction: 1, text: "Once you make a purchase or turn down an invitation, you rarely dwell on regret afterward." },
+        { id: 36, dim: "identity", direction: -1, text: "After an awkward comment or minor slip-up, you tend to replay the moment in your head later that night." },
+        { id: 37, dim: "identity", direction: 1, text: "A rough setback stings briefly, but you usually bounce back quickly without letting it linger for days." },
+        { id: 38, dim: "identity", direction: -1, text: "Even when life is going smoothly, a quiet inner voice nudges you to do better or stay on guard." },
+        { id: 39, dim: "identity", direction: 1, text: "You feel steadily confident in your own instincts without needing much outside reassurance." },
+        { id: 40, dim: "identity", direction: -1, text: "Feeling criticized or misunderstood by someone you respect can easily shake your mood for a while." }
+      ];
+
+      const TYPE_PROFILES = {
+        INTJ: { title: "The Architect", role: "Analysts", stack: "Ni • Te • Fi • Se" },
+        INTP: { title: "The Logician", role: "Analysts", stack: "Ti • Ne • Si • Fe" },
+        ENTJ: { title: "The Commander", role: "Analysts", stack: "Te • Ni • Se • Fi" },
+        ENTP: { title: "The Debater", role: "Analysts", stack: "Ne • Ti • Fe • Si" },
+        INFJ: { title: "The Advocate", role: "Diplomats", stack: "Ni • Fe • Ti • Se" },
+        INFP: { title: "The Mediator", role: "Diplomats", stack: "Fi • Ne • Si • Te" },
+        ENFJ: { title: "The Protagonist", role: "Diplomats", stack: "Fe • Ni • Se • Ti" },
+        ENFP: { title: "The Campaigner", role: "Diplomats", stack: "Ne • Fi • Te • Si" },
+        ISTJ: { title: "The Logistician", role: "Sentinels", stack: "Si • Te • Fi • Ne" },
+        ISFJ: { title: "The Defender", role: "Sentinels", stack: "Si • Fe • Ti • Ne" },
+        ESTJ: { title: "The Executive", role: "Sentinels", stack: "Te • Si • Ne • Fi" },
+        ESFJ: { title: "The Consul", role: "Sentinels", stack: "Fe • Si • Ne • Ti" },
+        ISTP: { title: "The Virtuoso", role: "Explorers", stack: "Ti • Se • Ni • Fe" },
+        ISFP: { title: "The Adventurer", role: "Explorers", stack: "Fi • Se • Ni • Te" },
+        ESTP: { title: "The Entrepreneur", role: "Explorers", stack: "Se • Ti • Fe • Ni" },
+        ESFP: { title: "The Entertainer", role: "Explorers", stack: "Se • Fe • Ti • Ni" }
+      };
+
+      const DIRECTORY = [
+        { title: "Commercial Pilot / Flight Ops", code: "R", sec: "I", roleGroup: "Explorers", mbtiAffinity: ["ISTP", "ESTP", "ISTJ"], domain: "Aviation & Defence", outlook: "High fleet expansion across India",
+          schoolPath: "Class 11–12 PCM → DGCA Ground Exams + CPL / Cadet Pilot Program",
+          collegePath: "Any grad + Class 1 Medical → DGCA CPL / Airline Cadet track",
+          proPath: "Ops transition → Flight Dispatcher or CPL ground school",
+          whyFit: "Hands-on cockpit presence, calm checklists, and rapid real-time judgement.",
+          grind: "Irregular night rosters, medical renewals, and strict simulator checks.",
+          nextStep: "Book a Class 2 aviation medical check or visit a flying club." },
+        { title: "Live Event & Stage Technical Director", code: "R", sec: "E", roleGroup: "Explorers", mbtiAffinity: ["ESTP", "ESFP", "ENTJ"], domain: "Operations & Leadership", outlook: "Concerts, sports & arena tours",
+          schoolPath: "Any stream → B.Des / Event Production / Sound & Lighting Diploma",
+          collegePath: "Lead fest stage/production ops + live AV crew internship",
+          proPath: "Ops/AV background → Senior Production Manager for touring agencies",
+          whyFit: "Physical presence, live problem-solving, and high-energy show execution.",
+          grind: "Overnight rigging shifts, loud venues, and zero-delay show cues.",
+          nextStep: "Shadow one backstage tech crew at a college or city festival." },
+        { title: "EV & Battery Systems Engineer", code: "R", sec: "I", roleGroup: "Analysts", mbtiAffinity: ["INTJ", "ISTP", "ENTJ"], domain: "Tech & AI", outlook: "EV manufacturing & charging infra",
+          schoolPath: "Class 11–12 PCM → B.Tech (Electrical / Mechanical / Mechatronics)",
+          collegePath: "EV club capstone + battery thermal/BMS internship",
+          proPath: "Auto/EE role → BMS validation or charging-network reliability lead",
+          whyFit: "Building tangible next-gen mobility hardware and field-testing systems.",
+          grind: "Plant-floor heat, long validation cycles, and safety-compliance logs.",
+          nextStep: "Build a simple lithium-pack monitoring demo using an Arduino/ESP32." },
+        { title: "Drone & Autonomous Systems Specialist", code: "R", sec: "I", roleGroup: "Explorers", mbtiAffinity: ["ISTP", "INTP", "ESTP"], domain: "Aviation & Defence", outlook: "Agri, mapping & defence UAVs",
+          schoolPath: "Class 11–12 PCM → Robotics/Aero degree + DGCA Remote Pilot Cert",
+          collegePath: "UAV lab projects + surveying/defence-startup internship",
+          proPath: "GIS/Field Eng → Autonomous fleet ops or DGCA-certified trainer",
+          whyFit: "Blends outdoor flying with sensors, telemetry, and hardware tuning.",
+          grind: "Sun/wind exposure, battery logistics, and strict airspace permissions.",
+          nextStep: "Explore DGCA RPTO certified drone training courses near your city." },
+        { title: "Armed Forces / Defence Tech Officer", code: "R", sec: "S", roleGroup: "Sentinels", mbtiAffinity: ["ISTJ", "ESTJ", "ENTJ"], domain: "Aviation & Defence", outlook: "NDA/CDS & modern defence systems",
+          schoolPath: "Class 11–12 (PCM for Air Force/Navy) → NDA Exam + SSB Interview",
+          collegePath: "Final year / Grad → CDS, AFCAT, or TGC/SSC-Tech entry",
+          proPath: "Eligible grads → SSC-Tech / Territorial Army pathways",
+          whyFit: "Structured leadership, physical grit, service, and mission-critical tech.",
+          grind: "Tough physical conditioning, remote postings, and strict hierarchy.",
+          nextStep: "Start a daily fitness log and read SSB group-task fundamentals." },
+        { title: "AI / Agentic Systems Architect", code: "I", sec: "C", roleGroup: "Analysts", mbtiAffinity: ["INTJ", "INTP", "ENTP"], domain: "Tech & AI", outlook: "GCCs & enterprise AI workflows",
+          schoolPath: "Class 11–12 PCM/CS → B.Tech CS / Data Science / AI",
+          collegePath: "Ship 2 eval-tested LLM/agent projects + backend internship",
+          proPath: "SWE / Data Eng → Lead AI workflow reliability & cost-eval systems",
+          whyFit: "Deep root-cause thinking, designing automated systems, and testing edge cases.",
+          grind: "Debugging silent hallucinations, latency spikes, and messy data logs.",
+          nextStep: "Build an eval harness comparing 2 prompts on 30 real test cases." },
+        { title: "Genomics & BioTech Researcher", code: "I", sec: "R", roleGroup: "Analysts", mbtiAffinity: ["INTP", "INTJ", "ISTJ"], domain: "Health & BioTech", outlook: "Precision medicine & R&D labs",
+          schoolPath: "Class 11–12 PCB (+ Maths ideal) → B.Sc/B.Tech BioTech or Bioinformatics",
+          collegePath: "Wet-lab/Python internship → M.Sc., M.Tech, or Ph.D. track",
+          proPath: "Pharma/Lab QC → Bioinformatics pipeline or clinical-genomics lead",
+          whyFit: "Curiosity about living systems, precision experiments, and data discovery.",
+          grind: "Repetitive failed controls, strict lab safety, and slow publication cycles.",
+          nextStep: "Take a beginner Python-for-Biology or NCBI sequence analysis lab." },
+        { title: "Quantitative & FinTech Risk Analyst", code: "I", sec: "C", roleGroup: "Analysts", mbtiAffinity: ["INTJ", "ISTJ", "INTP"], domain: "Finance & Law", outlook: "UPI, fraud & capital markets",
+          schoolPath: "Class 11–12 Maths + Commerce/Science → B.Sc Stats/Eco or B.Tech",
+          collegePath: "SQL + Python + FRM/CFA L1 → Risk/fraud analyst internship",
+          proPath: "Analytics/Banking → Model-risk validation or UPI fraud strategy",
+          whyFit: "Pattern hunting in financial flows, math rigor, and clear accuracy rules.",
+          grind: "Tight regulatory deadlines, messy tables, and late-night incident checks.",
+          nextStep: "Analyse a public UPI/credit-default dataset and write a 1-page memo." },
+        { title: "Climate & Grid Modeling Scientist", code: "I", sec: "R", roleGroup: "Analysts", mbtiAffinity: ["INTJ", "INFJ", "INTP"], domain: "Tech & AI", outlook: "Solar, storage & ESG analytics",
+          schoolPath: "Class 11–12 PCM → Env/Energy Engineering or Earth Sciences",
+          collegePath: "GIS/Python energy modelling capstone + renewables/ESG internship",
+          proPath: "Data/Core Eng → Decarbonisation or grid-storage forecasting lead",
+          whyFit: "Solving big physical systems problems with math and real climate impact.",
+          grind: "Incomplete field data, policy shifts, and long project payback windows.",
+          nextStep: "Map rooftop solar output vs. seasonal demand for your neighbourhood." },
+        { title: "Cybersecurity & Red-Team Lead", code: "I", sec: "R", roleGroup: "Analysts", mbtiAffinity: ["INTP", "ISTP", "INTJ"], domain: "Tech & AI", outlook: "Cloud & banking cyber defence",
+          schoolPath: "Class 11–12 PCM/CS → B.Tech CS/IT + networking fundamentals",
+          collegePath: "CTF labs + SOC/cloud-security internship + Security+/CEH prep",
+          proPath: "SysAdmin/DevOps → AppSec, CloudSec, or Incident Response lead",
+          whyFit: "Investigative puzzle-solving and protecting critical digital systems.",
+          grind: "On-call incident bridges, constant patching, and exhaustive audit trails.",
+          nextStep: "Complete 5 beginner Linux/network labs on a legal CTF sandbox." },
+        { title: "UI/UX & Product Designer", code: "A", sec: "I", roleGroup: "Diplomats", mbtiAffinity: ["INFP", "INFJ", "ENFP", "ISFP"], domain: "Design & Media", outlook: "SaaS, consumer & AI-native apps",
+          schoolPath: "Any stream → UCEED/NID → B.Des (Interaction/Communication)",
+          collegePath: "Build 3 user-tested case studies + design studio internship",
+          proPath: "Graphic/FE/PM → Product Designer owning activation & AI flows",
+          whyFit: "Combines visual craft with empathy, testing, and clear problem framing.",
+          grind: "Multiple revision loops after vague feedback and tight engineering constraints.",
+          nextStep: "Redesign one frustrating Indian app flow and test it with 3 users." },
+        { title: "Fashion & Textile Systems Designer", code: "A", sec: "E", roleGroup: "Explorers", mbtiAffinity: ["ISFP", "ESFP", "ENFP"], domain: "Design & Media", outlook: "Sustainable Indian D2C labels",
+          schoolPath: "Any stream → NIFT/NID → B.Des Fashion/Textile Design",
+          collegePath: "Craft-cluster/D2C internship + sustainable sourcing portfolio",
+          proPath: "Apparel/Merchandiser → Sustainable label lead or creative director",
+          whyFit: "Tactile materials, storytelling, cultural craft, and visual identity.",
+          grind: "Vendor delays, fabric MOQ limits, and tight retail margin targets.",
+          nextStep: "Create a 3-look mood board using one Indian handloom weave and cost it." },
+        { title: "XR / Game World Builder", code: "A", sec: "R", roleGroup: "Explorers", mbtiAffinity: ["INTP", "ISFP", "ENTP"], domain: "Design & Media", outlook: "Interactive & spatial media",
+          schoolPath: "Any stream (PCM helps) → B.Des/B.Tech Game Design / Animation",
+          collegePath: "Publish 1 playable Unity/Unreal prototype + indie/studio jam",
+          proPath: "3D/FE Dev → Technical Artist or Spatial UX specialist",
+          whyFit: "Building immersive worlds that blend art, physics, and player emotion.",
+          grind: "Bug hunts, frame-drop optimisation, and crunch before releases.",
+          nextStep: "Build a single playable 2-minute scene in Unity or Godot." },
+        { title: "Industrial & Mobility Designer", code: "A", sec: "R", roleGroup: "Explorers", mbtiAffinity: ["ISFP", "ISTP", "INTJ"], domain: "Design & Media", outlook: "Cockpits, EVs & consumer hardware",
+          schoolPath: "Class 11–12 (PCM ideal) → UCEED/NID → B.Des Industrial Design",
+          collegePath: "CAD + physical foam/3D-print prototypes + hardware studio intern",
+          proPath: "Mech Eng/Arch → Ergonomics or EV-cockpit design lead",
+          whyFit: "Shapes physical objects people touch every day—blending form & function.",
+          grind: "Tooling constraints, safety codes, and costly prototype rework.",
+          nextStep: "Sketch and critique the ergonomics of an everyday kitchen or commute tool." },
+        { title: "Film, Documentary & Creator Producer", code: "A", sec: "E", roleGroup: "Diplomats", mbtiAffinity: ["ENFP", "ESFP", "INFP"], domain: "Design & Media", outlook: "OTT, cinema & brand studios",
+          schoolPath: "Any stream → Mass Comm / Film Studies / Self-built reel",
+          collegePath: "Direct & finish 3 tight short films/docs + production house intern",
+          proPath: "Agency/Marketing → Branded content producer or showrunner",
+          whyFit: "Visual storytelling, pacing, emotion, and rallying creative crews.",
+          grind: "Long shoot days, budget cuts, and brutal editing compromises.",
+          nextStep: "Shoot and edit a 90-second story on your phone with zero dialogue." },
+        { title: "Clinical / Telehealth Physician", code: "S", sec: "I", roleGroup: "Sentinels", mbtiAffinity: ["ISFJ", "INFJ", "ISTJ"], domain: "Health & BioTech", outlook: "Tier-2/3 care & digital clinics",
+          schoolPath: "Class 11–12 PCB → NEET-UG → MBBS (+ MD/MS/Telehealth)",
+          collegePath: "Clinical rotations + diagnostics/public-health exposure",
+          proPath: "MBBS/MD → Hybrid telehealth lead, clinical ops, or specialty practice",
+          whyFit: "Direct human care, diagnostic puzzles, and meaningful social trust.",
+          grind: "Long residency hours, emotional fatigue, and anxious families.",
+          nextStep: "Volunteer at a community health camp or talk to a resident doctor." },
+        { title: "Counselling & Workplace Psychologist", code: "S", sec: "A", roleGroup: "Diplomats", mbtiAffinity: ["INFJ", "INFP", "ENFJ"], domain: "Health & BioTech", outlook: "Schools, clinics & hybrid teams",
+          schoolPath: "Any stream (Psych ideal) → BA/B.Sc Psychology → MA/M.Sc (RCI route)",
+          collegePath: "Supervised practicum + school/corporate wellbeing internship",
+          proPath: "HR/Educator → Workplace wellbeing lead or certified coach",
+          whyFit: "Deep listening, emotional clarity, and helping people navigate stress.",
+          grind: "Carrying heavy stories while keeping firm professional boundaries.",
+          nextStep: "Read one core textbook chapter on CBT and active listening frameworks." },
+        { title: "EdTech Learning Designer & Mentor", code: "S", sec: "A", roleGroup: "Diplomats", mbtiAffinity: ["ENFJ", "INFJ", "ESFJ"], domain: "Operations & Leadership", outlook: "Cohort & skill academies",
+          schoolPath: "Any stream → Subject degree + B.Ed / Instructional Design cert",
+          collegePath: "Design & run a peer study cohort with real completion metrics",
+          proPath: "SME/Teacher → Curriculum Architect or L&D Lead at a GCC/startup",
+          whyFit: "Turning complex ideas into clear, motivating learning experiences.",
+          grind: "Learner drop-offs, constant content updates, and tight cohort deadlines.",
+          nextStep: "Turn one tricky topic you know into a 10-minute interactive mini-lesson." },
+        { title: "Public Health & NGO Program Lead", code: "S", sec: "E", roleGroup: "Diplomats", mbtiAffinity: ["ENFJ", "INFJ", "ESFJ"], domain: "Health & BioTech", outlook: "Nutrition, maternal & rural access",
+          schoolPath: "Any stream → Social Sciences / Life Sciences / Public Health",
+          collegePath: "Field surveys + NGO/policy fellowship",
+          proPath: "Ops/Health → State program manager or CSR impact lead",
+          whyFit: "Systemic human impact across nutrition, sanitation, and access.",
+          grind: "Bureaucratic friction, field travel, and slow measurable outcomes.",
+          nextStep: "Research one municipal health scheme in your district and its gap." },
+        { title: "People & Culture Partner", code: "S", sec: "E", roleGroup: "Sentinels", mbtiAffinity: ["ESFJ", "ENFJ", "ISFJ"], domain: "Operations & Leadership", outlook: "GCC & high-growth talent ops",
+          schoolPath: "Any stream → BBA/B.Com/BA Psych → MBA-HR or PGDM",
+          collegePath: "Campus placement cell + talent/HRBP summer internship",
+          proPath: "Recruiter/Ops → Strategic HRBP owning retention & org design",
+          whyFit: "Coaching managers, mediating conflict, and shaping healthy teams.",
+          grind: "Confidential escalations, layoffs, and balancing policy with empathy.",
+          nextStep: "Interview an HRBP about the toughest conflict they resolved fairly." },
+        { title: "Startup Founder / CEO", code: "E", sec: "I", roleGroup: "Analysts", mbtiAffinity: ["ENTJ", "ENTP", "ENFJ"], domain: "Operations & Leadership", outlook: "Venture, B2B SaaS & D2C scale",
+          schoolPath: "Any stream → Build small real-revenue projects early + any degree",
+          collegePath: "Launch a pilot solving 1 painful problem for 20 paying users",
+          proPath: "Domain Lead → Spin out a B2B/AI workflow tool with design partners",
+          whyFit: "High ownership, fast decisions, persuasion, and building from zero.",
+          grind: "Cash-flow stress, rejection, hiring mistakes, and 24/7 accountability.",
+          nextStep: "Interview 10 target customers about a recurring hassle before building." },
+        { title: "Product Manager (AI / Consumer)", code: "E", sec: "I", roleGroup: "Analysts", mbtiAffinity: ["ENTJ", "ENTP", "INFJ"], domain: "Tech & AI", outlook: "Cross-functional product ownership",
+          schoolPath: "Any stream (Maths/CS helps) → B.Tech/Eco/Design → APM programs",
+          collegePath: "Write 2 sharp product teardowns + ship a feature with engineers",
+          proPath: "Eng/Design/Ops → Internal APM/PM transition owning 1 KPI end-to-end",
+          whyFit: "Sits between users, tech, design, and business to ship right bets.",
+          grind: "Saying no politely, juggling stakeholders, and owning missed metrics.",
+          nextStep: "Write a 1-page PRD fixing one drop-off in an Indian consumer app." },
+        { title: "Investment Banking / VC Associate", code: "E", sec: "C", roleGroup: "Analysts", mbtiAffinity: ["ENTJ", "ESTJ", "INTJ"], domain: "Finance & Law", outlook: "Growth equity, IPOs & M&A",
+          schoolPath: "Class 11–12 Commerce/Maths → B.Com(H)/Eco/CA/B.Tech",
+          collegePath: "Financial modelling + valuation case comps + boutique IB intern",
+          proPath: "CA/Consulting/Corp Dev → Growth equity, VC, or M&A execution",
+          whyFit: "Fast deal-making, sharp unit-economics judgment, and market thesis.",
+          grind: "Late-night deck revisions, intense diligence, and tight closing cycles.",
+          nextStep: "Build a clean 3-statement model for one listed Indian company." },
+        { title: "Corporate & Tech Policy Lawyer", code: "E", sec: "C", roleGroup: "Analysts", mbtiAffinity: ["ENTJ", "INTJ", "ENFJ"], domain: "Finance & Law", outlook: "DPDP, AI regulation & M&A",
+          schoolPath: "Any stream → CLAT/AILET → 5-yr BA LLB (NLUs/top law schools)",
+          collegePath: "Moot courts + tech-policy/M&A law firm internships",
+          proPath: "Litigation/Compliance → In-house Privacy/DPDP or AI Counsel",
+          whyFit: "Persuasive argument, crisp writing, and navigating high-stakes rules.",
+          grind: "Dense contract redlines, long hours, and exacting clause precision.",
+          nextStep: "Read a summary of India's DPDP Act and list 3 business obligations." },
+        { title: "Chartered Accountant / Forensic Auditor", code: "C", sec: "I", roleGroup: "Sentinels", mbtiAffinity: ["ISTJ", "ESTJ", "INTJ"], domain: "Finance & Law", outlook: "Tax, assurance & governance",
+          schoolPath: "Class 11–12 Commerce/Maths → CA Foundation → Inter → Articleship",
+          collegePath: "B.Com + CA Articleship (Big 4 / mid-tier forensic & tax teams)",
+          proPath: "Audit/Tax → Forensics, ESG assurance, or CFO-track controller",
+          whyFit: "Precision, financial integrity, and catching discrepancies early.",
+          grind: "Quarter-end closes, intense exam rigor, and reconciling tiny variances.",
+          nextStep: "Review a listed company's auditor report for key audit matters." },
+        { title: "Quick-Commerce & Supply Chain Controller", code: "C", sec: "R", roleGroup: "Sentinels", mbtiAffinity: ["ESTJ", "ISTJ", "ENTJ"], domain: "Operations & Leadership", outlook: "Dark stores & SLA ops",
+          schoolPath: "Commerce/Science → B.Tech/BBA Operations + Excel/SQL basics",
+          collegePath: "Warehouse/dark-store ops internship + inventory dashboard project",
+          proPath: "Logistics/Retail → Regional SLA, fill-rate & automation controller",
+          whyFit: "Thrives on reliable systems, live tracking, and zero-error logistics.",
+          grind: "Peak-hour surges, rider attrition, and relentless SLA scorecards.",
+          nextStep: "Map how a 10-minute delivery dark store prevents stockouts on essentials." }
+      ];
+
+      const TRACK_QUESTIONS = {
+        school: {
+          riasec: {
+            R: [
+              ["Helping build and test a working school robotics or drone project", "Dealing with loose wires, failed tests, and staying back after school"],
+              ["Running lights, mic, and stage setup for the annual day concert", "Carrying heavy gear and fixing glitches right before the show starts"],
+              ["Trying flight-simulator drills or outdoor NCC adventure camps", "Waking up at 5 AM and following strict rules even when tired"],
+              ["Taking apart a cycle, gadget, or kitchen appliance to fix it", "Getting greasy hands and patiently checking small parts"],
+              ["Organising a sports-day ground, track markings, and equipment", "Standing in the hot sun managing crowds and equipment"],
+              ["Doing hands-on science lab experiments with microscopes and tools", "Repeating the same careful measurement when readings don't match"]
+            ],
+            I: [
+              ["Figuring out why a computer game or app crashes", "Reading error messages and testing fixes step by step"],
+              ["Exploring how vaccines, DNA, or the human brain actually work", "Memorising exact terms and studying dense diagrams"],
+              ["Checking if a viral news clip or WhatsApp forward is actually real", "Verifying facts from boring official websites before sharing"],
+              ["Solving tricky math puzzles, riddles, or Olympiad questions", "Staring at one hard problem for 30 minutes without giving up"],
+              ["Tracking solar, weather, or pollution patterns in your city", "Entering daily numbers neatly into a sheet to spot trends"],
+              ["Learning how hackers break passwords and how banks stop them", "Following strict safety rules and detailed checklists"]
+            ],
+            A: [
+              ["Sketching outfits, sneakers, or posters for a school fest", "Redoing your design 3 times after teachers ask for changes"],
+              ["Shooting and editing short reels, stories, or mini-documentaries", "Spending hours trimming clips and fixing background noise"],
+              ["Redesigning a school app or poster so it is super easy to read", "Hearing blunt feedback from classmates who get confused"],
+              ["Writing short stories, scripts, or sharp debates on current topics", "Cutting your favourite paragraph to meet the word limit"],
+              ["Decorating a room, stall, or model house with smart layouts", "Adjusting your idea when the budget or material runs out"],
+              ["Composing music, beats, or performing on stage", "Practising the exact same tricky part every single day"]
+            ],
+            S: [
+              ["Explaining a tough math or science chapter to a younger student", "Repeating it calmly three times until they finally get it"],
+              ["Listening to a friend who is stressed about exams or friendships", "Staying patient without instantly lecturing or judging"],
+              ["Volunteering at an animal shelter, cleanliness drive, or NGO", "Showing up every weekend even when friends cancel plans"],
+              ["Helping classmates calm down during a heated group argument", "Being fair to both sides even when your best friend is wrong"],
+              ["Learning basic first-aid and how doctors care for patients", "Staying steady around blood, panic, or emergencies"],
+              ["Making fun quizzes or flashcards to help the whole class revise", "Checking everyone's doubts without rushing"]
+            ],
+            E: [
+              ["Leading a team to pitch a startup idea in a school competition", "Handling tough questions from judges when you are nervous"],
+              ["Getting local shops to sponsor your school fest or cricket team", "Hearing 'no' 8 times before one shop finally agrees"],
+              ["Convincing your class to back a new eco-club or fundraiser plan", "Managing disagreements when teammates slack off"],
+              ["Running a small stall selling food, crafts, or bookmarks at a fair", "Counting profits, handling complaints, and staying energetic"],
+              ["Speaking on stage or anchoring a major school assembly", "Recovering smoothly if you forget a line in front of everyone"],
+              ["Running for student council to fix a real school problem", "Following through on promises even when adults move slowly"]
+            ],
+            C: [
+              ["Tracking the exact budget and receipts for a class picnic", "Finding out why ₹50 is missing at the end of the day"],
+              ["Organising a neat study timetable and sticking to it all term", "Rescheduling cleanly when a surprise test pops up"],
+              ["Double-checking scores and rules as a sports/quiz scorer", "Staying focused so you never mark the wrong team"],
+              ["Sorting books, files, or digital photos into clean folders", "Keeping up with labelling even when things pile up"],
+              ["Following exact step-by-step instructions to assemble a kit", "Reading the whole manual instead of skipping to step 5"],
+              ["Checking everyone's project submission checklist before deadlines", "Politely reminding friends to fix tiny formatting mistakes"]
+            ]
+          },
+          scenarios: [
+            { id: "SC_1", q: "Your school fest stage mic stops working 10 minutes before the chief guest speaks.", opts: [
+              { code: "R", text: "Run backstage to check the cables, battery, and spare mic." },
+              { code: "E", text: "Quickly assign roles and keep the audience engaged." },
+              { code: "S", text: "Reassure the nervous student anchor so they stay calm." },
+              { code: "C", text: "Check the backup run-sheet and cue the next item smoothly." }
+            ]},
+            { id: "SC_2", q: "A friend sends a message promising 'double pocket money in 1 week' via an app.", opts: [
+              { code: "I", text: "Research how the app works and check if it is a scam." },
+              { code: "C", text: "Verify official warnings, rules, and parent advice first." },
+              { code: "S", text: "Gently warn your friend without making them feel silly." },
+              { code: "R", text: "Refuse anything that lacks real, physical proof." }
+            ]},
+            { id: "SC_3", q: "Your group project gets a low grade because the slides look messy and confusing.", opts: [
+              { code: "A", text: "Redesign the slides with cleaner visuals and less text." },
+              { code: "I", text: "Check which key facts or logic steps were actually missing." },
+              { code: "E", text: "Talk to the teacher and regroup the team with clear owners." },
+              { code: "C", text: "Build a strict rubric checklist so nothing is missed next time." }
+            ]},
+            { id: "SC_4", q: "Heavy monsoon rain cancels your outdoor cricket match.", opts: [
+              { code: "R", text: "Organise safe indoor drills or table-tennis matches on the spot." },
+              { code: "A", text: "Film a fun team vlog or design a tournament bracket poster." },
+              { code: "S", text: "Check everyone has a safe ride home and stays updated." },
+              { code: "C", text: "Track rescheduled dates, ground slots, and fee rules." }
+            ]},
+            { id: "SC_5", q: "An AI homework tool gives an answer that sounds super smart—but looks slightly wrong.", opts: [
+              { code: "I", text: "Fact-check every line against your textbook and logic." },
+              { code: "C", text: "Note the exact mistake and follow your teacher's citation rules." },
+              { code: "S", text: "Warn your study group so nobody copies the wrong answer." },
+              { code: "A", text: "Rewrite the explanation clearly in your own words." }
+            ]},
+            { id: "SC_6", q: "Your school wants to reduce plastic waste in the canteen.", opts: [
+              { code: "R", text: "Set up physical steel-bottle refill and sorting stations." },
+              { code: "E", text: "Pitch a student campaign and get canteen vendors on board." },
+              { code: "A", text: "Create catchy posters and short reels to change habits." },
+              { code: "I", text: "Count daily plastic thrown away to track what actually works." }
+            ]}
+          ]
+        },
+        college: {
+          riasec: {
+            R: [
+              ["Building a hardware/lab capstone or running live field trials", "Debugging broken sensors and late-night lab shifts"],
+              ["Managing backstage logistics for a large college fest/hackathon", "Coordinating vendors, sound checks, and sleep deprivation"],
+              ["Doing hands-on clinical, flight-sim, or plant-floor shadowing", "Standing for hours following zero-error safety SOPs"],
+              ["Prototyping an EV, drone, or physical product on campus", "Sourcing missing parts and redoing failed prints"],
+              ["Leading outdoor survey, architecture, or environmental fieldwork", "Working in heat/rain without reliable Wi-Fi"],
+              ["Calibrating lab instruments or surgical/design workshop tools", "Maintaining strict logs and cleanup after every run"]
+            ],
+            I: [
+              ["Writing a research paper or auditing an AI model's hallucinations", "Reading 20 dense PDFs and debugging edge cases"],
+              ["Running wet-lab assays, statistics, or financial backtests", "Repeating failed experiments until variance stabilises"],
+              ["Investigating a real dataset to uncover hidden churn or fraud", "Cleaning messy CSVs and missing values for hours"],
+              ["Preparing for GATE/CAT/NEET-PG/CFA analytical problem sets", "Grinding through timed mocks and error logs daily"],
+              ["Reverse-engineering a product or security flaw for a capstone", "Documenting reproducible steps nobody else enjoys"],
+              ["Evaluating climate, economic, or health-policy trade-offs", "Defending your assumptions against tough faculty critiques"]
+            ],
+            A: [
+              ["Designing a UI/UX case study from user interviews to Figma", "Iterating through 4 rounds of blunt mentor critique"],
+              ["Directing a short film, ad, or podcast for a college club", "Editing late nights to fix pacing and audio"],
+              ["Building a sustainable fashion, interior, or industrial portfolio", "Balancing bold concepts with tight student budgets"],
+              ["Creating a playable indie game, XR scene, or motion graphic", "Fixing tedious bugs and rendering bottlenecks"],
+              ["Writing sharp editorial essays, scripts, or product teardowns", "Cutting fluff to make every sentence earn its place"],
+              ["Crafting a cohesive brand identity for a campus startup", "Compromising personal taste for real user clarity"]
+            ],
+            S: [
+              ["Mentoring juniors through tough courses, code, or placements", "Answering the same doubts patiently every week"],
+              ["Volunteering in community health, legal-aid, or teaching drives", "Showing up consistently despite slow bureaucracy"],
+              ["Facilitating group projects when teammates stop pulling weight", "Holding honest talks without creating toxic drama"],
+              ["Shadowing doctors, psychologists, or educators in tier-2/3 setups", "Staying composed around stress and limited resources"],
+              ["Running campus mental-health, peer-support, or club onboarding", "Balancing empathy with firm personal boundaries"],
+              ["Designing clear study notes or cohort workshops for peers", "Checking if people actually understood vs. just nodding"]
+            ],
+            E: [
+              ["Pitching a campus startup pilot to 15 real paying users", "Hearing constant rejections before getting one 'yes'"],
+              ["Leading sponsorship sales for your college summit or fest", "Negotiating deliverables with tight corporate timelines"],
+              ["Competing in national case comps, moots, or product pitches", "Defending unit economics under rapid-fire Q&A"],
+              ["Coordinating a cross-department fest team of 40 volunteers", "Taking blame publicly when another vertical slips"],
+              ["Starting a small D2C, tutoring, or freelance agency in college", "Chasing late payments and handling unhappy clients"],
+              ["Networking purposefully with alumni for summer internships", "Writing tailored notes and handling non-replies gracefully"]
+            ],
+            C: [
+              ["Auditing fest/club finances, GST bills, and reimbursement sheets", "Chasing tiny missing receipts right before semester end"],
+              ["Managing placement-cell trackers, resumes, and recruiter SLAs", "Keeping spreadsheets spotless during chaotic drive weeks"],
+              ["Checking citation, ethics, lab-safety, or legal-compliance rules", "Reading dense guidelines line by line"],
+              ["Building a multi-month prep calendar for placements + higher studies", "Rebalancing cleanly when internship dates shift"],
+              ["Standardising SOPs and handover docs for your student club", "Enforcing deadlines people try to ignore"],
+              ["Labelling and versioning datasets/code cleanly for a team repo", "Catching subtle naming and schema mismatches early"]
+            ]
+          },
+          scenarios: [
+            { id: "SC_1", q: "Your capstone demo crashes 2 hours before the external jury arrives.", opts: [
+              { code: "R", text: "Swap hardware/cables immediately and test a stable backup build." },
+              { code: "I", text: "Isolate the exact root-cause log and patch only the critical path." },
+              { code: "E", text: "Brief the jury honestly and pitch the working core value first." },
+              { code: "C", text: "Switch to your recorded backup demo and timestamped test sheet." }
+            ]},
+            { id: "SC_2", q: "You have two summer offers: a high-pay generic role vs. a lower-pay startup in your dream field.", opts: [
+              { code: "I", text: "Compare learning curves, mentor quality, and 2-year exit options." },
+              { code: "E", text: "Negotiate scope/learning guarantees with both hiring managers." },
+              { code: "C", text: "Run a spreadsheet on savings, risk runway, and brand value." },
+              { code: "S", text: "Talk to 3 alumni who actually worked at each team." }
+            ]},
+            { id: "SC_3", q: "A teammate pastes unverified AI-generated text into your research submission.", opts: [
+              { code: "I", text: "Trace every claim to primary papers and verify citations." },
+              { code: "C", text: "Run plagiarism/integrity checks and document revisions cleanly." },
+              { code: "S", text: "Have a direct, respectful chat to reset team expectations." },
+              { code: "A", text: "Rewrite the section clearly around your own evidence and voice." }
+            ]},
+            { id: "SC_4", q: "Your college fest sponsor threatens to pull out 4 days before the event.", opts: [
+              { code: "E", text: "Hop on a call fast to restructure deliverables and save the deal." },
+              { code: "C", text: "Review the signed MoU clauses, budgets, and fallback reserves." },
+              { code: "A", text: "Propose a sharper creative activation that gives them better visibility." },
+              { code: "R", text: "Trim physical stage costs immediately without hurting attendee safety." }
+            ]},
+            { id: "SC_5", q: "A friend in your batch asks for advice on taking an education loan for an overseas degree.", opts: [
+              { code: "I", text: "Check ROI, visa/work-permit rules, and real post-grad salaries." },
+              { code: "C", text: "Audit interest rates, forex risk, and moratorium fine print." },
+              { code: "S", text: "Explore their family pressure and true career motivation first." },
+              { code: "E", text: "Compare whether 2 years of Indian work-ex builds better leverage." }
+            ]},
+            { id: "SC_6", q: "Your placement shortlist drops unexpectedly after a hiring freeze.", opts: [
+              { code: "E", text: "Launch direct cold outreach to founders and hiring managers." },
+              { code: "A", text: "Upgrade your portfolio/GitHub with 1 sharp, visible proof-of-work." },
+              { code: "I", text: "Analyse which adjacent sectors are still hiring for your skills." },
+              { code: "C", text: "Set a disciplined daily tracker for applications and follow-ups." }
+            ]}
+          ]
+        },
+        professional: {
+          riasec: {
+            R: [
+              ["Overseeing live plant, dark-store, arena, or field-site rollouts", "Handling 4 AM incidents, travel fatigue, and safety audits"],
+              ["Running hands-on hardware, EV, drone, or lab-validation sprints", "Troubleshooting flaky physical rigs under release pressure"],
+              ["Commanding high-stakes on-site operations (aviation, infra, health)", "Repeating strict checklists under shift fatigue"],
+              ["Building physical prototypes or commissioning new equipment", "Managing vendor delays and shop-floor bottlenecks"],
+              ["Leading crisis-response or disaster-recovery field coordination", "Operating calmly with imperfect tools and zero comfort"],
+              ["Calibrating precision medical, lab, or industrial systems", "Maintaining zero-defect compliance on long shifts"]
+            ],
+            I: [
+              ["Architecting AI/agentic automation to remove team toil", "Auditing hallucinations, edge cases, and failure logs"],
+              ["Running deep P&L, fraud, or unit-economics root-cause analysis", "Reconciling messy legacy data before an exec review"],
+              ["Leading technical/clinical/R&D discovery with uncertain outcomes", "Defending hypotheses when leadership pushes for shortcuts"],
+              ["Stress-testing risk, grid, supply, or cybersecurity models", "Staying sharp on late-night P1 incident bridges"],
+              ["Evaluating build-vs-buy and emerging tech bets for your org", "Writing crisp, evidence-heavy decision memos"],
+              ["Designing rigorous A/B tests, trials, or evaluation harnesses", "Telling stakeholders when an exciting idea lacks proof"]
+            ],
+            A: [
+              ["Owning end-to-end UX, product narrative, or creative direction", "Navigating vague exec feedback across 5 revision loops"],
+              ["Directing brand films, campaigns, or experiential launches", "Shipping high-craft work under shrinking budgets"],
+              ["Designing sustainable physical/fashion/mobility product lines", "Trading aesthetics against MOQs, tooling, and margins"],
+              ["Building interactive/spatial experiences or design systems", "Sweating edge-case polish nobody notices until it breaks"],
+              ["Shaping executive storytelling, thought leadership, or media IP", "Cutting good ideas so the core message lands fast"],
+              ["Rethinking cluttered internal workflows for human clarity", "Convincing legacy teams to adopt simpler interfaces"]
+            ],
+            S: [
+              ["Coaching high-potential ICs and first-time managers", "Giving direct, candid feedback on underperformance"],
+              ["De-escalating angry enterprise clients, patients, or families", "Holding calm boundaries without getting defensive"],
+              ["Leading org-change, retention, and hybrid-culture initiatives", "Handling confidential conflict and team burnout"],
+              ["Designing upskilling cohorts or internal L&D academies", "Proving real behaviour change beyond attendance vanity"],
+              ["Driving public-health, CSR, or community-access programs", "Navigating slow policy gears and field realities"],
+              ["Facilitating tense cross-functional alignment workshops", "Mediating egos across sales, tech, and ops neutrally"]
+            ],
+            E: [
+              ["Owning a P&L, new market launch, or major enterprise quota", "Absorbing public blame when targets miss"],
+              ["Negotiating high-stakes vendor, M&A, or partnership contracts", "Holding firm on margin without burning relationships"],
+              ["Pitching board, investor, or C-suite strategy shifts", "Answering brutal diligence questions on unit economics"],
+              ["Turning around an underperforming unit or stagnant product", "Making unpopular prioritisation calls quickly"],
+              ["Spinning up a new venture, practice, or independent consultancy", "Managing cash runway, sales rejection, and uncertainty"],
+              ["Influencing regulatory, DPDP, or industry-policy outcomes", "Playing the long game while competitors chase hype"]
+            ],
+            C: [
+              ["Running spotless quarter-end closes, audits, or GST/tax governance", "Chasing tiny reconciliations under tight statutory clocks"],
+              ["Standardising SOPs and SLAs across multi-city teams", "Auditing compliance people quietly try to bypass"],
+              ["Leading RBI, SEBI, DPDP, ESG, or clinical regulatory filings", "Scrutinising dense clause fine print line by line"],
+              ["Orchestrating complex multi-team release or production calendars", "Re-baselining calmly when one upstream dependency slips"],
+              ["Maintaining CRM, vendor, contract, and risk-register hygiene", "Enforcing documentation discipline during firefights"],
+              ["Governing data quality, AI usage policies, and schema contracts", "Catching quiet compliance drift before auditors do"]
+            ]
+          },
+          scenarios: [
+            { id: "SC_1", q: "Leadership wants to cut 20% of your team's manual work using AI agents this quarter.", opts: [
+              { code: "I", text: "Audit workflows first and build an eval harness before rolling out." },
+              { code: "C", text: "Set data-privacy (DPDP), review sign-offs, and fallback SOPs." },
+              { code: "S", text: "Upskill the team early so AI feels like leverage, not a threat." },
+              { code: "E", text: "Tie the pilot directly to one visible revenue or margin metric." }
+            ]},
+            { id: "SC_2", q: "A key vendor misses a critical SLA right before peak Indian festive demand.", opts: [
+              { code: "R", text: "Activate alternate physical hubs and inspect readiness directly." },
+              { code: "E", text: "Negotiate penalty waivers/expedited slots with senior leadership." },
+              { code: "C", text: "Trigger contract contingencies and track daily fill-rate recovery." },
+              { code: "S", text: "Keep customer support and key accounts briefed transparently." }
+            ]},
+            { id: "SC_3", q: "An exec deck cites a flattering stat produced by an AI summary—and it's wrong.", opts: [
+              { code: "I", text: "Trace every number to primary systems and fix the analysis." },
+              { code: "C", text: "Halt distribution, log the audit trail, and add verification gates." },
+              { code: "E", text: "Flag it directly to the sponsor with a corrected recommendation." },
+              { code: "A", text: "Reframe the visual story clearly around verified trends." }
+            ]},
+            { id: "SC_4", q: "You're offered a lateral move into a growing team vs. waiting 18 months for a title bump.", opts: [
+              { code: "I", text: "Map which role compounds scarce skills over the next 5 years." },
+              { code: "E", text: "Negotiate explicit 6-month scope and promotion milestones." },
+              { code: "C", text: "Model compensation, ESOP realism, and manager stability." },
+              { code: "S", text: "Assess team culture, mentorship quality, and sustainable hours." }
+            ]},
+            { id: "SC_5", q: "Two senior stakeholders publicly disagree on your roadmap in a review.", opts: [
+              { code: "S", text: "De-escalate both sides and surface shared user outcomes." },
+              { code: "I", text: "Anchor the debate in objective trade-offs, cost, and data." },
+              { code: "E", text: "Propose a clear 2-week tie-breaker experiment and own the call." },
+              { code: "C", text: "Document assumptions, risks, and decision sign-off owners." }
+            ]},
+            { id: "SC_6", q: "You're considering pivoting industries after 5+ years of solid performance.", opts: [
+              { code: "R", text: "Test the new domain with a hands-on weekend/consulting project." },
+              { code: "I", text: "Map transferable problems rather than job titles before applying." },
+              { code: "E", text: "Pitch 3 hiring managers directly on a 90-day win you can deliver." },
+              { code: "C", text: "Build a 12-month financial runway and structured transition plan." }
+            ]}
+          ]
+        }
+      };
+
+      const WORKSTYLE_ITEMS = [
+        { id: "WS_1", q: "Preferred pace", opts: ["Fast sprints & live launches", "Steady, predictable cycles", "Mix of deep focus & bursts"] },
+        { id: "WS_2", q: "Ambiguity tolerance", opts: ["High — I shape blank canvases", "Medium — clear guardrails first", "Low — defined SOPs & rules"] },
+        { id: "WS_3", q: "Work environment", opts: ["Field / studio / on-site", "Hybrid / cross-team", "Deep solo / remote"] },
+        { id: "WS_4", q: "Stakes you handle best", opts: ["Financial / venture upside", "Safety / clinical / compliance", "Reputation / creative craft"] },
+        { id: "WS_5", q: "Collaboration style", opts: ["Leading & persuading groups", "Co-creating in small pods", "Independent specialist"] },
+        { id: "WS_6", q: "Feedback preference", opts: ["Direct metric scorecards", "Human coaching & dialogue", "Peer & craft critique"] }
+      ];
+
+      const STORAGE_KEY = "vira_combined_2026_v1";
+
+      const state = {
+        screen: "intake",
+        track: "school",
+        name: "",
+        city: "",
+        schoolClass: "Class 10",
+        field: "Tech & AI",
+        expBand: "0–3 yrs",
+        activeTab: "ALL",
+        persPage: 0,
+        persShowAll: false,
+        answers: { riasec: {}, workstyle: {}, scenarios: {}, personality: {} },
+        submitted: false
+      };
+
+      function getStorageKey() {
+        return `${STORAGE_KEY}_${state.track}_${state.field.replace(/\W+/g, "_")}`;
+      }
+
+      function saveDraft() {
+        try {
+          localStorage.setItem(getStorageKey(), JSON.stringify({
+            track: state.track,
+            name: state.name,
+            city: state.city,
+            schoolClass: state.schoolClass,
+            field: state.field,
+            expBand: state.expBand,
+            answers: state.answers,
+            submitted: state.submitted
+          }));
+          localStorage.setItem(STORAGE_KEY + "_last", JSON.stringify({ track: state.track, field: state.field }));
+        } catch (err) {}
+      }
+
+      function loadDraft(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function showBanner(id, msg, type) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!msg) {
+          el.classList.add("hidden");
+          el.textContent = "";
+          return;
+        }
+        el.className = `alert alert-${type || "warn"} no-print`;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      }
+
+      function setScreen(name) {
+        state.screen = name;
+        ["intake", "test", "report", "directory"].forEach((s) => {
+          document.getElementById("screen-" + s).classList.toggle("hidden", s !== name);
+        });
+        document.querySelectorAll(".btn-nav").forEach((b) => b.classList.toggle("active", b.dataset.nav === name));
+        if (name === "test") renderTest();
+        if (name === "report") renderReport();
+        if (name === "directory") renderDirectory();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function syncIntakeUI() {
+        document.querySelectorAll("#track-cards .track-card").forEach((card) => {
+          card.classList.toggle("active", card.dataset.track === state.track);
+        });
+        document.getElementById("stage-field-school").classList.toggle("hidden", state.track !== "school");
+        document.getElementById("stage-field-field").classList.toggle("hidden", state.track === "school");
+        document.getElementById("stage-field-exp").classList.toggle("hidden", state.track !== "professional");
+        document.getElementById("user-name").value = state.name;
+        document.getElementById("user-city").value = state.city;
+        document.getElementById("school-class").value = state.schoolClass;
+        document.getElementById("field-select").value = state.field;
+        document.getElementById("exp-band").value = state.expBand;
+      }
+
+      function getCurrentRiasec() {
+        const bank = TRACK_QUESTIONS[state.track].riasec;
+        const tag = state.track === "school" ? "School Track" : `${state.field} (${state.track === "college" ? "College" : "Professional"})`;
+        const items = [];
+        let num = 1;
+        for (const code of CODES) {
+          bank[code].forEach((pair, i) => {
+            items.push({ id: `R_${code}_${i}`, num: num++, code, clue: `${tag} • ${CODE_NAMES[code]}`, interest: pair[0], reality: pair[1] });
+          });
+        }
+        return items;
+      }
+
+      function getCurrentScenarios() {
+        return TRACK_QUESTIONS[state.track].scenarios;
+      }
+
+      function renderTabs(items) {
+        const tabsEl = document.getElementById("riasec-tabs");
+        const counts = { ALL: 0, R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+        items.forEach((it) => {
+          const rec = state.answers.riasec[it.id] || {};
+          if (rec.i && rec.r) { counts.ALL++; counts[it.code]++; }
+        });
+        const defs = [{ key: "ALL", label: `All (${counts.ALL}/36)` }].concat(
+          CODES.map((c) => ({ key: c, label: `${c} (${counts[c]}/6)` }))
+        );
+        tabsEl.innerHTML = defs
+          .map((d) => `<button type="button" class="tab-btn ${state.activeTab === d.key ? "active" : ""}" data-action="set-tab" data-tab="${d.key}">${d.label}</button>`)
+          .join("");
+      }
+
+      function renderPersonalityPart() {
+        const pers = state.answers.personality || {};
+        const answeredCount = PERS_QUESTIONS.filter((q) => pers[q.id] !== undefined).length;
+        document.getElementById("pers-progress-label").textContent = `${answeredCount} / 40 answered (skipped items default to Neutral 4)`;
+        document.getElementById("pers-toggle-all").textContent = state.persShowAll ? "Paginated Dimensions" : "Show All 40";
+        document.getElementById("pers-prev-btn").disabled = state.persShowAll || state.persPage === 0;
+        document.getElementById("pers-next-btn").disabled = state.persShowAll || state.persPage === DIMENSIONS.length - 1;
+
+        document.getElementById("pers-tabs").innerHTML = DIMENSIONS.map((d, idx) => {
+          const qs = PERS_QUESTIONS.filter((q) => q.dim === d.key);
+          const cnt = qs.filter((q) => pers[q.id] !== undefined).length;
+          const active = !state.persShowAll && state.persPage === idx;
+          const complete = cnt === qs.length;
+          return `<button type="button" class="tab-btn ${active ? "active" : ""} ${complete ? "complete" : ""}" data-action="set-pers-page" data-page="${idx}">${d.pageTitle} (${cnt}/8)</button>`;
+        }).join("");
+
+        const scale = [
+          { val: 1, cls: "b7-dis b7-lg", label: "Strongly Disagree" },
+          { val: 2, cls: "b7-dis b7-md", label: "Disagree" },
+          { val: 3, cls: "b7-dis b7-sm", label: "Slightly Disagree" },
+          { val: 4, cls: "b7-neu b7-xs", label: "Neutral" },
+          { val: 5, cls: "b7-agr b7-sm", label: "Slightly Agree" },
+          { val: 6, cls: "b7-agr b7-md", label: "Agree" },
+          { val: 7, cls: "b7-agr b7-lg", label: "Strongly Agree" }
+        ];
+
+        const activeDims = state.persShowAll ? DIMENSIONS : [DIMENSIONS[state.persPage]];
+        document.getElementById("pers-container").innerHTML = activeDims.map((dim) => {
+          const qs = PERS_QUESTIONS.filter((q) => q.dim === dim.key);
+          const cards = qs.map((q) => {
+            const chosen = pers[q.id];
+            const chosenObj = scale.find((s) => s.val === chosen);
+            const bubbles = scale.map((s) => {
+              const sel = chosen === s.val;
+              return `<button type="button" class="b7 ${s.cls} ${sel ? "selected" : ""}" data-action="pers-rate" data-qid="${q.id}" data-val="${s.val}" title="${s.label}" aria-pressed="${sel}">${sel ? "✓" : ""}</button>`;
+            }).join("");
+            return `
+              <div class="pers-card ${chosen !== undefined ? "answered" : ""}">
+                <div class="pers-top">
+                  <p class="pers-text"><span class="pill" style="margin-right:6px;">P${q.id}</span>${q.text}</p>
+                  <span class="pers-status">${chosenObj ? chosenObj.label : "Neutral (4) default"}</span>
+                </div>
+                <div class="likert7-row">
+                  <span class="pole-lbl pole-disagree">Disagree</span>
+                  <div class="bubbles7">${bubbles}</div>
+                  <span class="pole-lbl pole-agree">Agree</span>
+                </div>
+              </div>
+            `;
+          }).join("");
+          return `
+            <div class="dim-banner">
+              <div><h4>${dim.pageTitle}: ${dim.leftLabel} (${dim.leftCode}) vs. ${dim.rightLabel} (${dim.rightCode})</h4><p>${dim.subtitle}</p></div>
+              <span class="pill">8 Items</span>
+            </div>
+            ${cards}
+          `;
+        }).join("");
+      }
+
+      function renderTest() {
+        const items = getCurrentRiasec();
+        const scenarios = getCurrentScenarios();
+        const heading = state.track === "school"
+          ? "School Students Combined Assessment (Classes 8–12)"
+          : state.track === "college"
+          ? `College Students Combined Assessment — ${state.field}`
+          : `Working Professionals Combined Assessment — ${state.field} (${state.expBand})`;
+
+        document.getElementById("test-heading").textContent = heading;
+        document.getElementById("test-subheading").textContent =
+          `${state.name || "Candidate"}${state.city ? " • " + state.city : ""} • Part 1 (48 items) + Part 2 (40 personality items)`;
+
+        renderTabs(items);
+        const visible = state.activeTab === "ALL" ? items : items.filter((i) => i.code === state.activeTab);
+        document.getElementById("riasec-container").innerHTML = visible.map((it) => {
+          const rec = state.answers.riasec[it.id] || {};
+          const makeLikert = (kind, val) => [1, 2, 3, 4, 5].map((n) => {
+            const c = Number(val) === n;
+            return `<label class="${c ? "checked" : ""}"><input type="radio" name="${it.id}_${kind}" value="${n}" ${c ? "checked" : ""} />${n}</label>`;
+          }).join("");
+          return `
+            <div class="q-item" id="q-${it.id}">
+              <div class="q-meta"><span class="pill">Q${it.num} • ${it.code}</span><span class="clue">${it.clue}</span></div>
+              <div class="dual-grid">
+                <div class="rating-box interest"><div class="rating-title">Interest: Would you like <em>${it.interest}</em>?</div><div class="likert">${makeLikert("i", rec.i)}</div></div>
+                <div class="rating-box grind"><div class="rating-title">Real-Life Grind: Could you handle <em>${it.reality}</em>?</div><div class="likert">${makeLikert("r", rec.r)}</div></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("workstyle-container").innerHTML = WORKSTYLE_ITEMS.map((ws, idx) => {
+          const val = state.answers.workstyle[ws.id];
+          return `
+            <div class="q-item" id="q-${ws.id}">
+              <div class="q-meta"><span class="pill">WS${idx + 1}</span> <strong>${ws.q}</strong></div>
+              <div class="choice-list">
+                ${ws.opts.map((o, oi) => {
+                  const c = val !== undefined && Number(val) === oi;
+                  return `<label class="choice-opt ${c ? "checked" : ""}"><input type="radio" name="${ws.id}" value="${oi}" ${c ? "checked" : ""} /><span>${o}</span></label>`;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("scenario-container").innerHTML = scenarios.map((sc, idx) => {
+          const val = state.answers.scenarios[sc.id];
+          return `
+            <div class="q-item" id="q-${sc.id}">
+              <div class="q-meta"><span class="pill">SC${idx + 1}</span> <strong>${sc.q}</strong></div>
+              <div class="choice-list">
+                ${sc.opts.map((o) => {
+                  const c = val === o.code;
+                  return `<label class="choice-opt ${c ? "checked" : ""}"><input type="radio" name="${sc.id}" value="${o.code}" ${c ? "checked" : ""} /><span><strong>${o.code}:</strong> ${o.text}</span></label>`;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        renderPersonalityPart();
+        updateProgress();
+      }
+
+      function getPart1UnansweredIds() {
+        const missing = [];
+        getCurrentRiasec().forEach((it) => {
+          const rec = state.answers.riasec[it.id] || {};
+          if (!rec.i || !rec.r) missing.push("q-" + it.id);
+        });
+        WORKSTYLE_ITEMS.forEach((ws) => {
+          if (state.answers.workstyle[ws.id] === undefined) missing.push("q-" + ws.id);
+        });
+        getCurrentScenarios().forEach((sc) => {
+          if (!state.answers.scenarios[sc.id]) missing.push("q-" + sc.id);
+        });
+        return missing;
+      }
+
+      function updateProgress() {
+        const items = getCurrentRiasec();
+        const scenarios = getCurrentScenarios();
+        let p1 = 0;
+        items.forEach((it) => { const rec = state.answers.riasec[it.id] || {}; if (rec.i && rec.r) p1++; });
+        WORKSTYLE_ITEMS.forEach((ws) => { if (state.answers.workstyle[ws.id] !== undefined) p1++; });
+        scenarios.forEach((sc) => { if (state.answers.scenarios[sc.id]) p1++; });
+        const p2 = PERS_QUESTIONS.filter((q) => (state.answers.personality || {})[q.id] !== undefined).length;
+        const total = items.length + WORKSTYLE_ITEMS.length + scenarios.length + PERS_QUESTIONS.length;
+        const done = p1 + p2;
+        document.getElementById("progress-label").textContent = `${done} / ${total} completed (P1: ${p1}/48 • P2: ${p2}/40)`;
+        document.getElementById("progress-bar").style.width = `${Math.round((done / total) * 100)}%`;
+      }
+
+      function computeRiasecScores() {
+        const items = getCurrentRiasec();
+        const scenarios = getCurrentScenarios();
+        const interest = {}, reality = {}, bonus = {}, total = {};
+        const traps = [];
+        CODES.forEach((c) => { interest[c] = 0; reality[c] = 0; bonus[c] = 0; });
+
+        items.forEach((it) => {
+          const rec = state.answers.riasec[it.id] || {};
+          const iVal = Number(rec.i || 0);
+          const rVal = Number(rec.r || 0);
+          interest[it.code] += iVal;
+          reality[it.code] += rVal;
+          if (iVal >= 4 && rVal <= 2) traps.push({ code: it.code, interest: it.interest, reality: it.reality, iVal, rVal });
+        });
+        scenarios.forEach((sc) => {
+          const code = state.answers.scenarios[sc.id];
+          if (code && bonus[code] !== undefined) bonus[code] += 2;
+        });
+        CODES.forEach((c) => { total[c] = interest[c] + reality[c] + bonus[c]; });
+        const ranked = CODES.slice().sort((a, b) => total[b] - total[a]);
+        return { interest, reality, bonus, total, ranked, traps };
+      }
+
+      function computePersonalityScores() {
+        const pers = state.answers.personality || {};
+        const dims = DIMENSIONS.map((dim) => {
+          const qs = PERS_QUESTIONS.filter((q) => q.dim === dim.key);
+          let score = 0;
+          qs.forEach((q) => {
+            const raw = pers[q.id] !== undefined ? Number(pers[q.id]) : 4;
+            score += q.direction === 1 ? raw - 1 : 7 - raw;
+          });
+          const leftPct = Math.round((score / (qs.length * 6)) * 100);
+          const rightPct = 100 - leftPct;
+          const leftWins = leftPct >= 50;
+          return {
+            ...dim,
+            leftPct,
+            rightPct,
+            leftWins,
+            winningCode: leftWins ? dim.leftCode : dim.rightCode,
+            winningLabel: leftWins ? dim.leftLabel : dim.rightLabel,
+            winningPct: leftWins ? leftPct : rightPct,
+            isFlexible: leftPct >= 45 && leftPct <= 55
+          };
+        });
+        const baseCode = dims.slice(0, 4).map((d) => d.winningCode).join("");
+        const idDim = dims[4];
+        const fullCode = baseCode + idDim.winningCode;
+        const profile = TYPE_PROFILES[baseCode] || TYPE_PROFILES.INTJ;
+        return { dims, baseCode, fullCode, idDim, profile };
+      }
+
+      function evaluateJointRoleMatch(role, rScores, pScores) {
+        const pTotal = rScores.total[role.code] || 0;
+        const sTotal = rScores.total[role.sec] || 0;
+        let raw = pTotal * 0.65 + sTotal * 0.35;
+
+        const fieldMatched = state.track !== "school" && role.domain === state.field;
+        if (fieldMatched) raw += 6;
+
+        let synergy = 0;
+        let synergyNote = "Moderate complementary fit";
+        if (role.roleGroup === pScores.profile.role) {
+          synergy += 5;
+          synergyNote = `${pScores.profile.role} role-group synergy`;
+        }
+        if (role.mbtiAffinity.includes(pScores.baseCode)) {
+          synergy += 6;
+          synergyNote = `Direct ${pScores.baseCode} cognitive-stack match`;
+        }
+        raw += synergy;
+
+        const grindGap = (rScores.interest[role.code] || 0) - (rScores.reality[role.code] || 0);
+        const checkGrindFit = grindGap >= 5;
+        if (checkGrindFit) raw -= Math.min(8, grindGap - 2);
+
+        const pct = Math.min(99, Math.max(50, Math.round((raw / 74) * 100)));
+        return { role, pct, fieldMatched, checkGrindFit, synergyNote };
+      }
+
+      function renderRadar(scores) {
+        const svg = document.getElementById("radar-svg");
+        const cx = 150, cy = 140, maxR = 98, maxVal = 30;
+        const pts = (map) => CODES.map((c, i) => {
+          const angle = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
+          const r = Math.min(1, (map[c] || 0) / maxVal) * maxR;
+          return `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`;
+        }).join(" ");
+
+        const rings = [0.33, 0.66, 1].map((f) => {
+          const p = CODES.map((_, i) => {
+            const angle = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
+            return `${(cx + maxR * f * Math.cos(angle)).toFixed(1)},${(cy + maxR * f * Math.sin(angle)).toFixed(1)}`;
+          }).join(" ");
+          return `<polygon points="${p}" fill="none" stroke="#d5cfc5" stroke-width="1" />`;
+        }).join("");
+
+        const axes = CODES.map((c, i) => {
+          const angle = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
+          const x2 = cx + maxR * Math.cos(angle);
+          const y2 = cy + maxR * Math.sin(angle);
+          const lx = cx + (maxR + 20) * Math.cos(angle);
+          const ly = cy + (maxR + 20) * Math.sin(angle);
+          return `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e3ddd3" />
+                  <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="800" fill="#17202a">${c}</text>`;
+        }).join("");
+
+        svg.innerHTML = `
+          ${rings}${axes}
+          <polygon points="${pts(scores.interest)}" fill="rgba(29,78,86,0.22)" stroke="#1d4e56" stroke-width="2.2" />
+          <polygon points="${pts(scores.reality)}" fill="rgba(200,90,50,0.22)" stroke="#c85a32" stroke-width="2.2" />
+        `;
+      }
+
+      function buildActionPlan(topRole, pScores) {
+        const title = topRole.role.title;
+        const idNote = pScores.idDim.winningCode === "-T"
+          ? "Pair your prep with a structured weekly checklist to quiet Turbulent overthinking."
+          : "Use your Assertive steadiness to run 2 fast real-world experiments this month.";
+        if (state.track === "school") {
+          return [
+            { week: "Week 1: Reality Check", text: `Read 2 honest day-in-the-life accounts of ${title}. ${idNote}` },
+            { week: "Week 2: Stream & Exam Fit", text: `Verify prerequisites: ${topRole.role.schoolPath}.` },
+            { week: "Week 3: Hands-On Proof", text: topRole.role.nextStep },
+            { week: "Week 4: Mentor Signal", text: `Ask 1 ${topRole.role.domain} practitioner how ${pScores.baseCode} traits help in daily work.` }
+          ];
+        }
+        if (state.track === "college") {
+          return [
+            { week: "Week 1: Role Calibration", text: `Benchmark 5 live ${title} JDs against your skills. ${idNote}` },
+            { week: "Week 2: Ship 1 Artifact", text: topRole.role.nextStep },
+            { week: "Week 3: Targeted Outreach", text: `Message 10 alumni in ${topRole.role.domain} with your proof-of-work.` },
+            { week: "Week 4: Lock Pathway", text: `Commit to your next milestone: ${topRole.role.collegePath}.` }
+          ];
+        }
+        return [
+          { week: "Week 1: Runway & Transfer", text: `Map ${state.field} wins into ${title} and verify runway. ${idNote}` },
+          { week: "Week 2: Executive Signal", text: topRole.role.nextStep },
+          { week: "Week 3: Grind Validation", text: `Hold 3 candid chats with ${title} leads on real SLA/burnout trade-offs.` },
+          { week: "Week 4: Pivot Execution", text: `Execute your transition track: ${topRole.role.proPath}.` }
+        ];
+      }
+
+      function renderRecCard(entry, tierClass, badgeText, pScores) {
+        const r = entry.role;
+        const route = state.track === "school" ? r.schoolPath : state.track === "college" ? r.collegePath : r.proPath;
+        const routeLabel = state.track === "school" ? "School → Degree Route" : state.track === "college" ? "Campus → Entry Route" : "Current Role → Pivot Route";
+        const grindLine = entry.checkGrindFit
+          ? `${r.grind} <span class="pill pill-warn" style="margin-left:4px;">Friction Warning: Interest outpaces Grind tolerance</span>`
+          : r.grind;
+
+        return `
+          <div class="rec-card ${tierClass}">
+            <div class="q-meta" style="margin-bottom:2px;">
+              <span class="pill">${r.code}+${r.sec}</span>
+              <span class="pill pill-synergy">${pScores.fullCode} • ${r.roleGroup}</span>
+              <span class="pill pill-match">${entry.pct}% Joint Fit</span>
+              ${entry.fieldMatched ? `<span class="pill">Field Aligned</span>` : ""}
+              <span class="muted" style="font-size:12px;">${badgeText}</span>
+            </div>
+            <h4>${r.title}</h4>
+            <p class="rec-detail"><strong>Personality–RIASEC Synergy:</strong> ${entry.synergyNote} (affinities: ${r.mbtiAffinity.join(", ")}).</p>
+            <p class="rec-detail"><strong>Why it fits you:</strong> ${r.whyFit}</p>
+            <p class="rec-detail"><strong>${routeLabel}:</strong> ${route}</p>
+            <p class="rec-detail"><strong>Daily grind reality:</strong> ${grindLine}</p>
+            <div class="rec-footer"><strong>Concrete Next Step (This Month):</strong> ${r.nextStep}</div>
+          </div>
+        `;
+      }
+
+      function renderReport() {
+        const rScores = computeRiasecScores();
+        const pScores = computePersonalityScores();
+        const theme = ROLE_THEMES[pScores.profile.role] || ROLE_THEMES.Analysts;
+        const top3 = rScores.ranked.slice(0, 3).join("");
+        const trackLabel = state.track === "school" ? `School (${state.schoolClass})` : state.track === "college" ? `College (${state.field})` : `Working Professional (${state.field}, ${state.expBand})`;
+
+        document.getElementById("report-meta").textContent =
+          `${state.name || "Candidate"}${state.city ? " • " + state.city : ""} • ${trackLabel} • Holland: ${top3} • Personality: ${pScores.fullCode}`;
+
+        document.getElementById("score-tiles").innerHTML = CODES.map((c) => `
+          <div class="score-tile">
+            <div class="code">${c}</div>
+            <div class="muted">${CODE_NAMES[c]}</div>
+            <div class="val">${rScores.total[c]}</div>
+            <div class="muted" style="font-size:12px;">I:${rScores.interest[c]} • R:${rScores.reality[c]} • +${rScores.bonus[c]}</div>
+          </div>
+        `).join("");
+
+        renderRadar(rScores);
+
+        const flexTraits = pScores.dims.filter((d) => d.isFlexible).map((d) => d.pageTitle.replace(/^\d+\.\s*/, ""));
+        document.getElementById("personality-snapshot").innerHTML = `
+          <div class="pers-hero" style="background:${theme.gradient};">
+            <div class="pers-hero-top">
+              <span class="pill" style="background:rgba(255,255,255,0.22);color:#fff;">${pScores.profile.role}</span>
+              <span style="font-size:12px;">${pScores.idDim.winningCode} Identity</span>
+            </div>
+            <div class="pers-code">${pScores.fullCode}</div>
+            <div style="font-weight:700;font-size:14.5px;">${pScores.profile.title}</div>
+            <div class="pers-stack">Stack: ${pScores.profile.stack}</div>
+          </div>
+          <div class="muted" style="font-size:12.5px;margin-bottom:8px;">
+            ${flexTraits.length ? `Borderline/Flexible traits: <strong>${flexTraits.join(", ")}</strong>.` : "Clear preferences across all 5 dimensions."}
+          </div>
+          ${pScores.dims.map((d) => `
+            <div class="trait-bar">
+              <div class="trait-head">
+                <span>${d.winningPct}% ${d.winningLabel} (${d.winningCode})</span>
+                ${d.isFlexible ? `<span class="flex-tag">45–55% Flex</span>` : `<span class="muted" style="font-size:11px;">${d.leftPct}/${d.rightPct}</span>`}
+              </div>
+              <div class="dual-track">
+                <div class="dual-fill-l" style="width:${d.leftPct}%;background:${d.leftWins ? theme.hex : "#cfc9be"};"></div>
+                <div class="dual-fill-r" style="width:${d.rightPct}%;background:${!d.leftWins ? theme.hex : "#cfc9be"};"></div>
+              </div>
+            </div>
+          `).join("")}
+        `;
+
+        document.getElementById("pathway-box").innerHTML =
+          `<strong>Joint Profile Summary:</strong> Holland <strong>${top3}</strong> paired with <strong>${pScores.fullCode} (${pScores.profile.title} • ${pScores.profile.role})</strong>. ` +
+          `Identity nuance: <strong>${pScores.idDim.winningLabel} (${pScores.idDim.winningPct}%)</strong>.`;
+
+        document.getElementById("glamour-traps").innerHTML = rScores.traps.length
+          ? `<div class="alert alert-trap"><strong>Glamour Trap Alerts (${rScores.traps.length}):</strong> Interest ≥ 4 with Real-Life Grind ≤ 2:<ul style="margin:6px 0 0;padding-left:18px;font-size:13px;">${rScores.traps.slice(0, 5).map((t) => `<li><strong>${t.code}:</strong> ${t.interest} (I:${t.iVal}) vs. <em>${t.reality}</em> (R:${t.rVal})</li>`).join("")}</ul></div>`
+          : `<div class="alert alert-ok"><strong>No Glamour Traps Detected:</strong> Your interest and real-life grind ratings are well aligned.</div>`;
+
+        document.getElementById("workstyle-summary").innerHTML = `
+          <h3 style="margin-top:0;">Work-Style Snapshot</h3>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;">
+            ${WORKSTYLE_ITEMS.map((ws) => {
+              const idx = state.answers.workstyle[ws.id];
+              return `<li><strong>${ws.q}:</strong> ${idx !== undefined ? ws.opts[idx] : "Not answered"}</li>`;
+            }).join("")}
+          </ul>
+        `;
+
+        const rankedRoles = DIRECTORY.map((r) => evaluateJointRoleMatch(r, rScores, pScores)).sort((a, b) => b.pct - a.pct);
+        const topRole = rankedRoles[0];
+        const plan = buildActionPlan(topRole, pScores);
+
+        document.getElementById("action-plan-box").innerHTML = `
+          <h3 style="margin-top:0;">30-Day Executive Action Plan — #1 Combined Fit: ${topRole.role.title}</h3>
+          <div class="plan-grid">${plan.map((p) => `<div class="plan-step"><h4>${p.week}</h4><div>${p.text}</div></div>`).join("")}</div>
+        `;
+
+        document.getElementById("comparison-table-wrap").innerHTML = `
+          <table class="cmp-table">
+            <thead>
+              <tr><th>Role</th><th>Combined Fit %</th><th>RIASEC + MBTI Synergy</th><th>Grind Fit</th><th>Concrete Next Step</th></tr>
+            </thead>
+            <tbody>
+              ${rankedRoles.slice(0, 5).map((e) => `
+                <tr>
+                  <td><strong>${e.role.title}</strong><br/><span class="muted" style="font-size:11.5px;">${e.role.domain}</span></td>
+                  <td><strong>${e.pct}%</strong></td>
+                  <td>${e.role.code}+${e.role.sec} • ${e.synergyNote}</td>
+                  <td>${e.checkGrindFit ? `<span class="pill pill-warn">Check Grind</span>` : `<span class="pill pill-match">Aligned</span>`}</td>
+                  <td>${e.role.nextStep}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+
+        document.getElementById("structured-recommendations").innerHTML = `
+          <div class="tier-section">
+            <h3 style="margin:0 0 4px;">Tier 1: Best-Fit Primary Careers (Top 3)</h3>
+            <div class="tier-grid">${rankedRoles.slice(0, 3).map((x) => renderRecCard(x, "", "Primary Fit", pScores)).join("")}</div>
+          </div>
+          <div class="tier-section">
+            <h3 style="margin:0 0 4px;">Tier 2: High-Growth Modern Pivots (Next 2)</h3>
+            <div class="tier-grid">${rankedRoles.slice(3, 5).map((x) => renderRecCard(x, "tier-pivot", "Modern Pivot", pScores)).join("")}</div>
+          </div>
+          <div class="tier-section">
+            <h3 style="margin:0 0 4px;">Tier 3: Practical Parallel Backups (Next 2)</h3>
+            <div class="tier-grid">${rankedRoles.slice(5, 7).map((x) => renderRecCard(x, "tier-backup", "Backup Plan", pScores)).join("")}</div>
+          </div>
+        `;
+      }
+
+      function renderDirectory() {
+        const q = (document.getElementById("dir-search").value || "").trim().toLowerCase();
+        const code = document.getElementById("dir-code").value;
+        const domain = document.getElementById("dir-domain").value;
+        const filtered = DIRECTORY.filter((r) => {
+          if (code !== "ALL" && r.code !== code && r.sec !== code) return false;
+          if (domain !== "ALL" && r.domain !== domain) return false;
+          if (q && !(r.title + " " + r.domain + " " + r.outlook + " " + r.roleGroup + " " + r.mbtiAffinity.join(" ")).toLowerCase().includes(q)) return false;
+          return true;
+        });
+        document.getElementById("dir-count").textContent = `Showing ${filtered.length} of ${DIRECTORY.length} roles`;
+        document.getElementById("dir-grid").innerHTML = filtered.map((r) => `
+          <div class="role-card">
+            <div class="meta"><span class="pill">${r.code}+${r.sec}</span> <span class="pill pill-synergy">${r.roleGroup}</span> ${r.domain}</div>
+            <h4>${r.title}</h4>
+            <div class="muted" style="margin-bottom:4px;">MBTI Affinity: <strong>${r.mbtiAffinity.join(", ")}</strong> • ${r.outlook}</div>
+            <div style="font-size:12.5px;"><strong>Next Step:</strong> ${r.nextStep}</div>
+          </div>
+        `).join("") || `<p class="muted">No matching roles found.</p>`;
+      }
+
+      function demoFillAll88() {
+        const items = getCurrentRiasec();
+        const scenarios = getCurrentScenarios();
+        items.forEach((it, idx) => {
+          const iVal = it.code === "I" ? 5 : it.code === "E" ? 4 : it.code === "A" ? 5 : (idx % 4) + 2;
+          const rVal = it.code === "I" ? 4 : it.code === "E" ? 4 : it.code === "A" ? 2 : ((idx + 1) % 4) + 2;
+          state.answers.riasec[it.id] = { i: iVal, r: rVal };
+        });
+        WORKSTYLE_ITEMS.forEach((ws, idx) => { state.answers.workstyle[ws.id] = idx % ws.opts.length; });
+        scenarios.forEach((sc, idx) => { state.answers.scenarios[sc.id] = sc.opts[idx % sc.opts.length].code; });
+
+        state.answers.personality = {};
+        PERS_QUESTIONS.forEach((q) => {
+          if (q.dim === "energy") state.answers.personality[q.id] = q.direction === 1 ? 3 : 6;
+          if (q.dim === "mind") state.answers.personality[q.id] = q.direction === 1 ? 6 : 2;
+          if (q.dim === "nature") state.answers.personality[q.id] = q.direction === 1 ? 6 : 2;
+          if (q.dim === "tactics") state.answers.personality[q.id] = q.direction === 1 ? 6 : 3;
+          if (q.dim === "identity") state.answers.personality[q.id] = q.direction === 1 ? 6 : 3;
+        });
+
+        state.submitted = true;
+        saveDraft();
+        showBanner("status-banner", "Demo Fill complete across all 88 items (48 RIASEC/Scenarios + 40 Personality). Showing combined report.", "ok");
+        setScreen("report");
+      }
+
+      function resetDraft() {
+        try { localStorage.removeItem(getStorageKey()); } catch (err) {}
+        state.answers = { riasec: {}, workstyle: {}, scenarios: {}, personality: {} };
+        state.submitted = false;
+        showBanner("draft-banner", "", "warn");
+        showBanner("status-banner", "Draft cleared for this track and field.", "warn");
+        if (state.screen === "test") renderTest();
+      }
+
+      document.addEventListener("click", (e) => {
+        const trackCard = e.target.closest("#track-cards .track-card");
+        if (trackCard) {
+          state.track = trackCard.dataset.track;
+          const draft = loadDraft(getStorageKey());
+          state.answers = draft && draft.answers ? draft.answers : { riasec: {}, workstyle: {}, scenarios: {}, personality: {} };
+          syncIntakeUI();
+          saveDraft();
+          return;
+        }
+
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+
+        if (action === "go-intake") { syncIntakeUI(); setScreen("intake"); }
+        else if (action === "go-test") setScreen("test");
+        else if (action === "go-report") setScreen("report");
+        else if (action === "go-directory") setScreen("directory");
+        else if (action === "start-test") {
+          state.name = document.getElementById("user-name").value.trim();
+          state.city = document.getElementById("user-city").value.trim();
+          state.schoolClass = document.getElementById("school-class").value;
+          state.field = document.getElementById("field-select").value;
+          state.expBand = document.getElementById("exp-band").value;
+          const draft = loadDraft(getStorageKey());
+          state.answers = draft && draft.answers ? draft.answers : { riasec: {}, workstyle: {}, scenarios: {}, personality: {} };
+          saveDraft();
+          showBanner("status-banner", "", "warn");
+          setScreen("test");
+        } else if (action === "set-tab") { state.activeTab = btn.dataset.tab; renderTest(); }
+        else if (action === "set-pers-page") { state.persShowAll = false; state.persPage = Number(btn.dataset.page); renderPersonalityPart(); }
+        else if (action === "toggle-pers-all") { state.persShowAll = !state.persShowAll; renderPersonalityPart(); }
+        else if (action === "pers-prev") { if (state.persPage > 0) { state.persPage--; renderPersonalityPart(); } }
+        else if (action === "pers-next") { if (state.persPage < DIMENSIONS.length - 1) { state.persPage++; renderPersonalityPart(); } }
+        else if (action === "pers-rate") {
+          const qid = Number(btn.dataset.qid);
+          const val = Number(btn.dataset.val);
+          state.answers.personality = state.answers.personality || {};
+          state.answers.personality[qid] = val;
+          saveDraft();
+          renderPersonalityPart();
+          updateProgress();
+        } else if (action === "demo-fill") demoFillAll88();
+        else if (action === "clear-draft") resetDraft();
+        else if (action === "print-report") { setScreen("report"); window.print(); }
+        else if (action === "jump-unanswered") {
+          const missing = getPart1UnansweredIds();
+          if (missing.length) {
+            state.activeTab = "ALL";
+            renderTest();
+            const first = document.getElementById(missing[0]);
+            if (first) { first.classList.add("unanswered"); first.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          }
+        } else if (action === "submit-test") {
+          const missing = getPart1UnansweredIds();
+          document.querySelectorAll(".q-item.unanswered").forEach((el) => el.classList.remove("unanswered"));
+          if (missing.length) {
+            document.getElementById("jump-unanswered-btn").classList.remove("hidden");
+            showBanner("status-banner", `${missing.length} Part 1 item(s) still unanswered. Use "Jump to First Unanswered" or "Demo Fill (All 88)".`, "trap");
+            state.activeTab = "ALL";
+            renderTest();
+            const first = document.getElementById(missing[0]);
+            if (first) { first.classList.add("unanswered"); first.scrollIntoView({ behavior: "smooth", block: "center" }); }
+            return;
+          }
+          state.submitted = true;
+          saveDraft();
+          showBanner("status-banner", "", "warn");
+          setScreen("report");
+        }
+      });
+
+      document.addEventListener("change", (e) => {
+        const target = e.target;
+        if (!target) return;
+        if (target.id === "user-name") state.name = target.value;
+        else if (target.id === "user-city") state.city = target.value;
+        else if (target.id === "school-class") state.schoolClass = target.value;
+        else if (target.id === "field-select") {
+          state.field = target.value;
+          const draft = loadDraft(getStorageKey());
+          state.answers = draft && draft.answers ? draft.answers : { riasec: {}, workstyle: {}, scenarios: {}, personality: {} };
+        } else if (target.id === "exp-band") state.expBand = target.value;
+        else if (target.name && target.name.startsWith("R_") && (target.name.endsWith("_i") || target.name.endsWith("_r"))) {
+          const kind = target.name.slice(-1);
+          const qid = target.name.slice(0, -2);
+          state.answers.riasec[qid] = state.answers.riasec[qid] || {};
+          state.answers.riasec[qid][kind] = Number(target.value);
+          document.querySelectorAll(`input[name="${target.name}"]`).forEach((inp) => inp.parentElement && inp.parentElement.classList.toggle("checked", inp.checked));
+          const card = document.getElementById("q-" + qid);
+          if (card) card.classList.remove("unanswered");
+          renderTabs(getCurrentRiasec());
+          updateProgress();
+        } else if (target.name && target.name.startsWith("WS_")) {
+          state.answers.workstyle[target.name] = Number(target.value);
+          document.querySelectorAll(`input[name="${target.name}"]`).forEach((inp) => inp.parentElement && inp.parentElement.classList.toggle("checked", inp.checked));
+          const card = document.getElementById("q-" + target.name);
+          if (card) card.classList.remove("unanswered");
+          updateProgress();
+        } else if (target.name && target.name.startsWith("SC_")) {
+          state.answers.scenarios[target.name] = target.value;
+          document.querySelectorAll(`input[name="${target.name}"]`).forEach((inp) => inp.parentElement && inp.parentElement.classList.toggle("checked", inp.checked));
+          const card = document.getElementById("q-" + target.name);
+          if (card) card.classList.remove("unanswered");
+          updateProgress();
+        }
+        saveDraft();
+      });
+
+      ["dir-search", "dir-code", "dir-domain"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", renderDirectory);
+        el.addEventListener("change", renderDirectory);
+      });
+
+      const last = loadDraft(STORAGE_KEY + "_last");
+      if (last && last.track) {
+        state.track = last.track;
+        state.field = last.field || "Tech & AI";
+        const saved = loadDraft(getStorageKey());
+        if (saved && saved.answers) {
+          state.name = saved.name || "";
+          state.city = saved.city || "";
+          state.schoolClass = saved.schoolClass || "Class 10";
+          state.expBand = saved.expBand || "0–3 yrs";
+          state.answers = { riasec: {}, workstyle: {}, scenarios: {}, personality: {}, ...saved.answers };
+          showBanner("draft-banner", "Saved draft restored from localStorage for your selected track.", "warn");
+        }
+      }
+      syncIntakeUI();
+      renderDirectory();
+    })();
+  </script>
+</body>
+</html>
